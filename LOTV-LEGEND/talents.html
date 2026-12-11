@@ -1,0 +1,795 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공허의 유산 · 재능 도감</title><style>:root {
+    color-scheme: light;
+    --ink: #172d29;
+    --muted: #637570;
+    --line: #d9e4df;
+    --paper: #fff;
+    --green: #19644f;
+    --deep: #153c32;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: #f2f5f2;
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Common header */
+header {
+    background: var(--deep);
+    color: #fff;
+    padding: 48px max(30px, calc((100vw - 1240px) / 2)) 42px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #a4d5bd;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+header p {
+    color: #d2e4dc;
+    max-width: 850px;
+    margin: 8px 0;
+}
+
+.build {
+    display: inline-block;
+    font-size: 12px;
+    color: #b4cec1;
+    margin-top: 12px;
+}
+
+/* Common page width */
+main {
+    max-width: 1300px;
+    padding: 32px 30px 70px;
+    margin: auto;
+}
+
+/* Home page */
+.intro {
+    margin-bottom: 24px;
+}
+
+.intro h2 {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin: 0 0 7px;
+}
+
+.intro p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 25px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    box-shadow: 0 8px 22px rgba(21, 60, 50, .08);
+}
+
+.card .num {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.card h2 {
+    font-size: 23px;
+    letter-spacing: -.5px;
+    margin: 7px 0 5px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.arrow {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Download page */
+.home {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.release {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.release-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.version {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.date {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.release .description {
+    margin: 12px 0 20px;
+}
+
+.download {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.download:hover {
+    background: #124c3c;
+}
+
+.latest {
+    display: inline-block;
+    font-size: 11px;
+    background: #e7f5e6;
+    color: #277127;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+/* Talent page tools */
+.tools {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    min-width: 240px;
+    max-width: 580px;
+    border: 1px solid #b5cac0;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus {
+    outline: 3px solid #9ad0b9;
+    outline-offset: 2px;
+}
+
+button {
+    background: #fff;
+    border: 1px solid #b5cac0;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+#result {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Talent navigation */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 36px;
+}
+
+nav a {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+nav span {
+    margin-left: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.group-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin: 36px 0 14px;
+    font-weight: 800;
+}
+
+section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    background: #fbfcfa;
+    flex-wrap: wrap;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0;
+    letter-spacing: -.5px;
+}
+
+.counts {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Talent tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.unit {
+    width: 15%;
+}
+
+.talent {
+    width: 27%;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: .3px;
+    color: #62786b;
+    background: #edf3ee;
+    padding: 12px 24px;
+    border-top: 1px solid var(--line);
+}
+
+td {
+    padding: 18px 24px;
+    vertical-align: top;
+    border-top: 1px solid #e4ebe6;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+tbody tr:hover {
+    background: #fcfdf7;
+}
+
+.unit-name {
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 23px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.rarity,
+.limit {
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 7px;
+    white-space: nowrap;
+}
+
+.r0 { color: #506159; background: #eef1ef; }
+.r1 { color: #277127; background: #e7f5e6; }
+.r2 { color: #1758a6; background: #e8f1ff; }
+.r3 { color: #8038a6; background: #f4eaff; }
+.r4 { color: #826000; background: #fff0b5; }
+
+.limit {
+    color: #717b71;
+    background: #f2f3ef;
+    font-weight: 400;
+}
+
+strong {
+    font-size: 15px;
+}
+
+.description {
+    color: #33483e;
+    white-space: pre-line;
+}
+
+footer {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin-top: 35px;
+    padding-top: 18px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.empty {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    header {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 24px 12px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 23px 20px;
+    }
+
+    .release-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+    }
+
+    th {
+        font-size: 11px;
+    }
+
+    .unit {
+        width: 19%;
+    }
+
+    .talent {
+        width: 31%;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .unit-name {
+        font-size: 12px;
+        padding-top: 16px;
+    }
+
+    strong {
+        font-size: 13px;
+    }
+
+    .section-head {
+        padding: 16px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .counts {
+        font-size: 11px;
+    }
+}
+
+/* Print / PDF */
+@media print {
+    body {
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    header {
+        background: #fff;
+        color: #172d29;
+        padding: 0 0 15px;
+    }
+
+    header p,
+    .build,
+    .eyebrow {
+        color: #526b5b;
+    }
+
+    .tools,
+    nav {
+        display: none;
+    }
+
+    main {
+        padding: 0;
+        max-width: none;
+    }
+
+    h1 {
+        font-size: 24pt;
+    }
+
+    section {
+        border-radius: 0;
+        overflow: visible;
+        break-inside: auto;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .section-head {
+        break-after: avoid;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+    }
+
+    .group-title {
+        margin-top: 20px;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Curse / challenge page */
+.challenge-table .planet { width: 9%; }
+.challenge-table .mission { width: 15%; }
+.challenge-table .challenge { width: 25%; }
+.curse-badge { font-size:11px; font-weight:700; border-radius:4px; padding:1px 7px; white-space:nowrap; color:#8a3d32; background:#f8e8e4; }
+
+/* Patch notes */
+.patch-list { display:grid; gap:18px; }
+.patch.release { margin-bottom:0; }
+.patch h3 { font-size:15px; color:var(--green); margin:22px 0 6px; }
+.patch ul { margin:6px 0 0; padding-left:22px; }
+.patch li + li { margin-top:5px; }
+@media (max-width:700px){
+  .challenge-table .planet{width:10%}.challenge-table .mission{width:20%}.challenge-table .challenge{width:30%}
+}
+
+[hidden]{display:none!important}.codex-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}.description{overflow-wrap:anywhere} .tools input{min-width:0} .home{margin-right:12px}
+
+.challenge-table .planet{width:12%}.challenge-table th:first-child,.challenge-table td:first-child{white-space:nowrap}
+</style><style id="class-summary-spacing">.class-summary{padding-inline:24px;margin:0 0 18px;line-height:1.7;color:var(--muted)}@media(max-width:700px){.class-summary{padding-inline:16px}}</style><style id="mission-display">.source-badge{font-size:11px;font-weight:400;line-height:inherit;color:#717b71;background:#f2f3ef;border:0;border-radius:4px;padding:1px 7px;white-space:nowrap}.mission-talents col.unit{width:240px!important}.mission-talents td.unit-name,.mission-talents th:first-child{white-space:nowrap}.mission-talents{min-width:760px}.mission-section{overflow-x:auto}</style><link rel="icon" type="image/x-icon" href="sc2-favicon.ico"></head><body>
+<header><div class="eyebrow">LOTV ROGUELIKE / CODEX</div><h1>공허의 유산 · 재능 도감</h1><p>일반 → 고급 → 희귀 → 서사 → 전설 순으로 정렬했습니다.</p><span class="build">v1.0 · 160종</span></header><main><div class="codex-links"><a href="index.html">← 메인으로</a><a href="talents.html">재능 도감</a><a href="curses.html">저주 도감</a></div>
+<div class="tools"><input id="search" type="search" aria-label="도감 검색" placeholder="분류, 이름, 등급 또는 설명 검색"><span id="result">전체 160종</span></div><nav aria-label="분류 바로가기"><a href="#s0">광전사 <span>7</span></a><a href="#s1">추적자 <span>7</span></a><a href="#s2">파수기 <span>7</span></a><a href="#s3">고위 기사 <span>7</span></a><a href="#s4">암흑 기사 <span>7</span></a><a href="#s5">불멸자 <span>7</span></a><a href="#s6">거신 <span>7</span></a><a href="#s7">불사조 <span>7</span></a><a href="#s8">공허 포격기 <span>7</span></a><a href="#s9">우주모함 <span>7</span></a><a href="#s10">관측선 <span>2</span></a><a href="#s11">해금 유닛 <span>5</span></a><a href="#s12">방어 시설 <span>7</span></a><a href="#s13">탐사정 <span>4</span></a><a href="#s14">아둔의 창 <span>16</span></a><a href="#s16">태양 핵 관리자 <span>8</span></a><a href="#s17">차원 장인 <span>8</span></a><a href="#hero-assembly">영웅의 집결 <span>8</span></a><a href="#s18">임무 전용 재능 <span>12</span></a><a href="#s15">기타 재능 <span>20</span></a></nav>
+<h2 class="group-title">유닛·시설 및 아둔의 창 재능</h2>
+<section id="s0"><div class="section-head"><h3>광전사</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Soul of Aiur" data-search="아이어의 영혼 광전사 광전사 광전사가 태양석 사신검을 사용하며 소용돌이를 사용할 수 있습니다. 일반"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>아이어의 영혼</strong></td><td class="description">광전사가 태양석 사신검을 사용하며 소용돌이를 사용할 수 있습니다.</td></tr>
+<tr data-id="Shadow Guard Teachings" data-search="그림자 파수대의 가르침 광전사 광전사 돌진이 그림자 돌진으로 진화하고 암흑고리를 사용할 수 있습니다. 일반"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>그림자 파수대의 가르침</strong></td><td class="description">돌진이 그림자 돌진으로 진화하고 암흑고리를 사용할 수 있습니다.</td></tr>
+<tr data-id="Physical Enhancement" data-search="육체 강화 광전사 광전사 광전사의 이동 속도가 1 증가하며 체력이 20 증가합니다. 일반"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>육체 강화</strong></td><td class="description">광전사의 이동 속도가 1 증가하며 체력이 20 증가합니다.</td></tr>
+<tr data-id="Purifier Technology" data-search="정화자 기술 도입 광전사 광전사 광전사의 특성이 생체에서 기계로 바뀌며 120초에 한번 재구축 될 수 있습니다. 고급"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>정화자 기술 도입</strong></td><td class="description">광전사의 특성이 생체에서 기계로 바뀌며 120초에 한번 재구축 될 수 있습니다.</td></tr>
+<tr data-id="Best Friends Forever" data-search="영원한 친구 광전사 광전사 광전사가 사망할 시 광전사 가격의 30%가 반환됩니다. 희귀"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>영원한 친구</strong></td><td class="description">광전사가 사망할 시 광전사 가격의 30%가 반환됩니다.</td></tr>
+<tr data-id="Endless Army" data-search="끝없는 군대 광전사 광전사 광전사의 비용이 광물 75로 감소하고 필요한 보급품이 1이 되며 유닛 반경이 작아집니다. 서사"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>끝없는 군대</strong></td><td class="description">광전사의 비용이 광물 75로 감소하고 필요한 보급품이 1이 되며 유닛 반경이 작아집니다.</td></tr>
+<tr data-id="Second Wind" data-search="기사회생 광전사 광전사 광전사가 사망할 시 반경 7 내 주변 광전사의 보호막 30, 체력 40이 회복됩니다. 전설"><td class="unit-name">광전사</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>기사회생</strong></td><td class="description">광전사가 사망할 시 반경 7 내 주변 광전사의 보호막 30, 체력 40이 회복됩니다.</td></tr>
+</tbody></table></section>
+<section id="s1"><div class="section-head"><h3>추적자</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Phase Reactor" data-search="위상 반응로 추적자 추적자 추적자가 점멸 능력을 사용하면 5초에 걸쳐 80의 보호막을 회복합니다. 일반"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>위상 반응로</strong></td><td class="description">추적자가 점멸 능력을 사용하면 5초에 걸쳐 80의 보호막을 회복합니다.</td></tr>
+<tr data-id="Phase Disruptor" data-search="위상 분열기 추적자 추적자 추적자의 사거리가 2 증가하며 중장갑 데미지가 5 증가합니다. 일반"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>위상 분열기</strong></td><td class="description">추적자의 사거리가 2 증가하며 중장갑 데미지가 5 증가합니다.</td></tr>
+<tr data-id="Resonance Blaster" data-search="공명 파열포 추적자 추적자 추적자의 경장갑 데미지가 5 증가하며 범위 피해를 입힙니다. 일반"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>공명 파열포</strong></td><td class="description">추적자의 경장갑 데미지가 5 증가하며 범위 피해를 입힙니다.</td></tr>
+<tr data-id="Void Revenge" data-search="공허의 복수 추적자 추적자 추적자가 점멸 시 공허 잔상이 남아 적을 한번 공격하여 100%의 피해를 입힙니다. 고급"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>공허의 복수</strong></td><td class="description">추적자가 점멸 시 공허 잔상이 남아 적을 한번 공격하여 100%의 피해를 입힙니다.</td></tr>
+<tr data-id="Void Fury Stalker" data-search="공허 격노 추적자 추적자 추적자가 점멸할 때 이동 경로상의 유닛에게 30의 피해를 줍니다. 희귀"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>공허 격노</strong></td><td class="description">추적자가 점멸할 때 이동 경로상의 유닛에게 30의 피해를 줍니다.</td></tr>
+<tr data-id="Phase Battery" data-search="위상 축전지 추적자 추적자 추적자의 점멸 재사용 대기시간이 4초가 되며 3회까지 충전됩니다. 서사"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>위상 축전지</strong></td><td class="description">추적자의 점멸 재사용 대기시간이 4초가 되며 3회까지 충전됩니다.</td></tr>
+<tr data-id="Anakh Sun" data-search="아나크 순 추적자 추적자 추적자가 점멸을 사용하면 2초간 초은폐 상태가 됩니다. 전설"><td class="unit-name">추적자</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>아나크 순</strong></td><td class="description">추적자가 점멸을 사용하면 2초간 초은폐 상태가 됩니다.</td></tr>
+</tbody></table></section>
+<section id="s2"><div class="section-head"><h3>파수기</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Guardian Shield Sentry" data-search="수호 방패 파수기 파수기 파수기가 오라를 생성하여 그 안의 아군 유닛이 받는 모든 피해를 20% 감소시킵니다. 15초 동안 지속됩니다. 일반"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>수호 방패</strong></td><td class="description">파수기가 오라를 생성하여 그 안의 아군 유닛이 받는 모든 피해를 20% 감소시킵니다. 15초 동안 지속됩니다.</td></tr>
+<tr data-id="Chrono Beam Sentry" data-search="시간 광선 파수기 파수기 파수기가 시간 광선을 사용하여 아군의 공격/이동 속도를 50% 증가시킵니다. 일반"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>시간 광선</strong></td><td class="description">파수기가 시간 광선을 사용하여 아군의 공격/이동 속도를 50% 증가시킵니다.</td></tr>
+<tr data-id="Squad Sight Sentry" data-search="시야 공유 파수기 파수기 파수기 주위 모든 아군 유닛의 비근접 공격 사거리가 2만큼 증가합니다. 일반"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>시야 공유</strong></td><td class="description">파수기 주위 모든 아군 유닛의 비근접 공격 사거리가 2만큼 증가합니다.</td></tr>
+<tr data-id="Target Lock Sentry" data-search="목표 고정 파수기 파수기 파수기가 목표 고정을 사용해 대상 적 유닛이 받는 피해를 30% 증가시킵니다. 고급"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>목표 고정</strong></td><td class="description">파수기가 목표 고정을 사용해 대상 적 유닛이 받는 피해를 30% 증가시킵니다.</td></tr>
+<tr data-id="Mobile Phase Mode Sentry" data-search="움직이는 위상 모드 파수기 파수기 파수기가 주변에 항상 동력장을 투사합니다. 희귀"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>움직이는 위상 모드</strong></td><td class="description">파수기가 주변에 항상 동력장을 투사합니다.</td></tr>
+<tr data-id="Recharge Field Sentry" data-search="재충전 필드 파수기 파수기 파수기가 보호막 재충전이 재충전 필드로 전환되어 주변 유닛의 체력과 보호막을 회복시킵니다. 서사"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>재충전 필드</strong></td><td class="description">파수기가 보호막 재충전이 재충전 필드로 전환되어 주변 유닛의 체력과 보호막을 회복시킵니다.</td></tr>
+<tr data-id="Karax Masterpiece Sentry" data-search="카락스의 역작 파수기 파수기 파수기의 에너지가 사라지고 체력/보호막이 2배가 됩니다. 모든 장판류의 반경이 2배 증가하며 시간 광선이 시간 가속 필드로 변경됩니다. 목표 고정의 사거리가 4 증가합니다. 수호 방패를 항시 사용합니다. 전설"><td class="unit-name">파수기</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>카락스의 역작</strong></td><td class="description">파수기의 에너지가 사라지고 체력/보호막이 2배가 됩니다. 모든 장판류의 반경이 2배 증가하며 시간 광선이 시간 가속 필드로 변경됩니다. 목표 고정의 사거리가 4 증가합니다. 수호 방패를 항시 사용합니다.</td></tr>
+</tbody></table></section>
+<section id="s3"><div class="section-head"><h3>고위 기사</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Plasma Surge" data-search="플라스마 쇄도 고위 기사 고위 기사 사이오닉 폭풍의 반경을 50%만큼 증가시키며 대상 지역에 있는 아군 유닛의 보호막을 서서히 총 50만큼 회복시킵니다. 또한 사이오닉 폭풍이 중첩 가능해집니다. 일반"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>플라스마 쇄도</strong></td><td class="description">사이오닉 폭풍의 반경을 50%만큼 증가시키며 대상 지역에 있는 아군 유닛의 보호막을 서서히 총 50만큼 회복시킵니다. 또한 사이오닉 폭풍이 중첩 가능해집니다.</td></tr>
+<tr data-id="Ascendant Knowledge" data-search="승천자의 지식 고위 기사 고위 기사 환류가 정신 폭발로 변경되어 에너지 보유 유무와 관계없이 사용 가능하며 적의 에너지를 전부 소진시키고 300 데미지를 입힙니다. 일반"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>승천자의 지식</strong></td><td class="description">환류가 정신 폭발로 변경되어 에너지 보유 유무와 관계없이 사용 가능하며 적의 에너지를 전부 소진시키고 300 데미지를 입힙니다.</td></tr>
+<tr data-id="Chain Lightning" data-search="연쇄 번개 고위 기사 고위 기사 고위 기사의 공격 형태가 변형되어 최대 3기의 적에게 15의 데미지를 입힙니다. 일반"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>연쇄 번개</strong></td><td class="description">고위 기사의 공격 형태가 변형되어 최대 3기의 적에게 15의 데미지를 입힙니다.</td></tr>
+<tr data-id="Khaydarin Amulet" data-search="케이다린 부적 고위 기사 고위 기사 고위 기사의 최대 에너지와 에너지 회복 속도가 100% 증가하며, 에너지를 모두 회복한 상태로 소환됩니다. 고급"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>케이다린 부적</strong></td><td class="description">고위 기사의 최대 에너지와 에너지 회복 속도가 100% 증가하며, 에너지를 모두 회복한 상태로 소환됩니다.</td></tr>
+<tr data-id="Forbidden Art" data-search="금지된 기술 고위 기사 고위 기사 고위 기사가 혼돈을 사용할 수 있으며, 모든 기술의 시전 사거리가 3만큼 증가합니다. 희귀"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>금지된 기술</strong></td><td class="description">고위 기사가 혼돈을 사용할 수 있으며, 모든 기술의 시전 사거리가 3만큼 증가합니다.</td></tr>
+<tr data-id="High Archon" data-search="고위 집정관 고위 기사 고위 기사 고위 기사의 가스 비용이 75 감소합니다. 집정관이 고위 기사의 모든 기술을 사용할 수 있으며 모든 재능 효과를 받습니다. 집정관의 연쇄 번개는 30의 데미지를 입힙니다. 서사"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>고위 집정관</strong></td><td class="description">고위 기사의 가스 비용이 75 감소합니다. 집정관이 고위 기사의 모든 기술을 사용할 수 있으며 모든 재능 효과를 받습니다. 집정관의 연쇄 번개는 30의 데미지를 입힙니다.</td></tr>
+<tr data-id="Overwhelm" data-search="압도 고위 기사 고위 기사 고위 기사가 광역 정신 제어를 사용합니다. 모든 고위 기사가 재사용 대기 시간 2분을 공유합니다. 전설"><td class="unit-name">고위 기사</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>압도</strong></td><td class="description">고위 기사가 광역 정신 제어를 사용합니다. 모든 고위 기사가 재사용 대기 시간 2분을 공유합니다.</td></tr>
+</tbody></table></section>
+<section id="s4"><div class="section-head"><h3>암흑 기사</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Shadow of the Nerazim" data-search="네라짐의 그림자 암흑 기사 암흑 기사 암흑 기사가 그림자 격노를 사용할 수 있습니다. 일반"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>네라짐의 그림자</strong></td><td class="description">암흑 기사가 그림자 격노를 사용할 수 있습니다.</td></tr>
+<tr data-id="Veil of Adun" data-search="아둔의 장막 암흑 기사 암흑 기사 암흑 기사의 보호막이 40 증가하고 요구 베스핀 가스량이 50 감소합니다. 일반"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>아둔의 장막</strong></td><td class="description">암흑 기사의 보호막이 40 증가하고 요구 베스핀 가스량이 50 감소합니다.</td></tr>
+<tr data-id="Emergency Recall DT" data-search="긴급 귀환 암흑 기사 암흑 기사 치명적인 피해를 받으면 주 연결체로 귀환하고 체력과 보호막을 모두 회복합니다. 이 효과는 2분마다 한 번만 발동하며, 연결체가 없으면 발동하지 않습니다. 일반"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>긴급 귀환</strong></td><td class="description">치명적인 피해를 받으면 주 연결체로 귀환하고 체력과 보호막을 모두 회복합니다. 이 효과는 2분마다 한 번만 발동하며, 연결체가 없으면 발동하지 않습니다.</td></tr>
+<tr data-id="Purity of Will DT" data-search="순수한 의지 암흑 기사 암흑 기사 변형 차원검의 공격력이 2배가 됩니다. 고급"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>순수한 의지</strong></td><td class="description">변형 차원검의 공격력이 2배가 됩니다.</td></tr>
+<tr data-id="Withering Siphon DT" data-search="약화 흡입 암흑 기사 암흑 기사 공허 정지장을 사용하여 대상 유닛 또는 구조물을 10초 동안 정지장 안에 가둡니다. 갇힌 유닛은 공격당하지 않으며 능력의 영향을 받지도 않지만 초당 20의 피해를 입습니다. 희귀"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>약화 흡입</strong></td><td class="description">공허 정지장을 사용하여 대상 유닛 또는 구조물을 10초 동안 정지장 안에 가둡니다. 갇힌 유닛은 공격당하지 않으며 능력의 영향을 받지도 않지만 초당 20의 피해를 입습니다.</td></tr>
+<tr data-id="Terrazine Absorption" data-search="테라진 흡수 암흑 기사 암흑 기사 암흑 기사가 테라진 흡수를 사용할 수 있습니다. 암흑 기사의 체력이 1이 되며 10초간 공격 속도와 이동 속도가 100% 증가합니다. 재사용 대기시간 30초. 서사"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>테라진 흡수</strong></td><td class="description">암흑 기사가 테라진 흡수를 사용할 수 있습니다. 암흑 기사의 체력이 1이 되며 10초간 공격 속도와 이동 속도가 100% 증가합니다. 재사용 대기시간 30초.</td></tr>
+<tr data-id="Strike from Darkness DT" data-search="어둠 속의 습격 암흑 기사 암흑 기사 암흑 기사가 공격의 60%를 회피합니다. 전설"><td class="unit-name">암흑 기사</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>어둠 속의 습격</strong></td><td class="description">암흑 기사가 공격의 60%를 회피합니다.</td></tr>
+</tbody></table></section>
+<section id="s5"><div class="section-head"><h3>불멸자</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Improved Barrier IM" data-search="향상된 방어막 불멸자 불멸자 불멸자 방어막의 피해 흡수량이 100%만큼 증가합니다. 일반"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>향상된 방어막</strong></td><td class="description">불멸자 방어막의 피해 흡수량이 100%만큼 증가합니다.</td></tr>
+<tr data-id="Life Flash" data-search="주마등 불멸자 불멸자 불멸자가 그림자 포를 사용할 수 있습니다. 일반"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>주마등</strong></td><td class="description">불멸자가 그림자 포를 사용할 수 있습니다.</td></tr>
+<tr data-id="Weapon Improvement IM" data-search="무기 향상 불멸자 불멸자 위상 분열기의 공격력이 10 증가합니다. 확산포의 공격력이 3 증가합니다. 일반"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>무기 향상</strong></td><td class="description">위상 분열기의 공격력이 10 증가합니다. 확산포의 공격력이 3 증가합니다.</td></tr>
+<tr data-id="Move Aside Stalkers" data-search="추적자는 필요 없다 불멸자 불멸자 위상 분열기가 공중을 공격할 수 있습니다. 고급"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>추적자는 필요 없다</strong></td><td class="description">위상 분열기가 공중을 공격할 수 있습니다.</td></tr>
+<tr data-id="What Has Daelaam Done" data-search="탈다림의 기술력 불멸자 불멸자 하찮은 불멸자 기체 대신 우월한 선봉대를 사용할 수 있습니다. 희귀"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>탈다림의 기술력</strong></td><td class="description">하찮은 불멸자 기체 대신 우월한 선봉대를 사용할 수 있습니다.</td></tr>
+<tr data-id="Regression IM" data-search="퇴화 불멸자 불멸자 불멸자의 보호막이 유지되는 동안 받는 피해를 최대 10으로 감소시킵니다. 서사"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>퇴화</strong></td><td class="description">불멸자의 보호막이 유지되는 동안 받는 피해를 최대 10으로 감소시킵니다.</td></tr>
+<tr data-id="Production Efficiency IM" data-search="제작 효율화 불멸자 불멸자 불멸자의 가격이 50% 감소하고 크기가 75%로 감소합니다. 전설"><td class="unit-name">불멸자</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>제작 효율화</strong></td><td class="description">불멸자의 가격이 50% 감소하고 크기가 75%로 감소합니다.</td></tr>
+</tbody></table></section>
+<section id="s6"><div class="section-head"><h3>거신</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Planet Purifier" data-search="행성 정화 로봇 거신 거신 거신이 정화자 거신이 되어 공격력이 5 상승하고 공격 시 지면에 불길을 일으켜 해당 범위 내의 적 지상 유닛에게 5초에 걸쳐 150의 추가 피해를 줍니다. 일반"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>행성 정화 로봇</strong></td><td class="description">거신이 정화자 거신이 되어 공격력이 5 상승하고 공격 시 지면에 불길을 일으켜 해당 범위 내의 적 지상 유닛에게 5초에 걸쳐 150의 추가 피해를 줍니다.</td></tr>
+<tr data-id="Distortion Beam" data-search="왜곡 광선 거신 거신 거신이 왜곡 광선을 사용하여 공격 시 적 유닛의 공격 속도와 이동 속도를 75%만큼 감소시킵니다. 영웅 유닛은 20%만큼 느려집니다. 일반"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>왜곡 광선</strong></td><td class="description">거신이 왜곡 광선을 사용하여 공격 시 적 유닛의 공격 속도와 이동 속도를 75%만큼 감소시킵니다. 영웅 유닛은 20%만큼 느려집니다.</td></tr>
+<tr data-id="Perfect Design" data-search="완벽한 설계 거신 거신 거신의 중장갑 속성이 사라집니다. 일반"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>완벽한 설계</strong></td><td class="description">거신의 중장갑 속성이 사라집니다.</td></tr>
+<tr data-id="Veni Vidi Vici" data-search="왔노라, 싸웠노라, 이겼노라 거신 거신 탈다림의 신무기를 장착해 공중을 공격할 수 있습니다. 고급"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>왔노라, 싸웠노라, 이겼노라</strong></td><td class="description">탈다림의 신무기를 장착해 공중을 공격할 수 있습니다.</td></tr>
+<tr data-id="Warbringer CO" data-search="전쟁인도자 거신 거신 거신의 공격 범위가 증가합니다. 희귀"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>전쟁인도자</strong></td><td class="description">거신의 공격 범위가 증가합니다.</td></tr>
+<tr data-id="Walking Anti Air" data-search="걸어다니는 대공포 거신 거신 충전 폭발이 한번에 3명의 적을 공격합니다. 서사"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>걸어다니는 대공포</strong></td><td class="description">충전 폭발이 한번에 3명의 적을 공격합니다.</td></tr>
+<tr data-id="Overinvestment" data-search="과투자 거신 거신 거신의 생산 비용, 보호막, 체력, 공격력, 크기가 50% 증가합니다. 시야가 10 증가하며 사거리가 6 증가합니다. 전설"><td class="unit-name">거신</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>과투자</strong></td><td class="description">거신의 생산 비용, 보호막, 체력, 공격력, 크기가 50% 증가합니다. 시야가 10 증가하며 사거리가 6 증가합니다.</td></tr>
+</tbody></table></section>
+<section id="s7"><div class="section-head"><h3>불사조</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Dual Graviton PH" data-search="이중 중력자 광선 불사조 불사조 중력자 광선이 동시에 두 유닛을 들어올릴 수 있습니다. 일반"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>이중 중력자 광선</strong></td><td class="description">중력자 광선이 동시에 두 유닛을 들어올릴 수 있습니다.</td></tr>
+<tr data-id="Mirage PH" data-search="신기루 불사조 불사조 불사조가 공격을 받은 후 2초 동안 피해를 받지 않습니다. 5초마다 한 번만 발동합니다. 일반"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>신기루</strong></td><td class="description">불사조가 공격을 받은 후 2초 동안 피해를 받지 않습니다. 5초마다 한 번만 발동합니다.</td></tr>
+<tr data-id="Anion Crystals PH" data-search="음이온파 수정 불사조 불사조 불사조의 사거리가 2만큼 증가합니다. 일반"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>음이온파 수정</strong></td><td class="description">불사조의 사거리가 2만큼 증가합니다.</td></tr>
+<tr data-id="Disruption Web PH" data-search="분열망 설치 불사조 불사조 불사조가 분열망을 사용할 수 있습니다. 고급"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>분열망 설치</strong></td><td class="description">불사조가 분열망을 사용할 수 있습니다.</td></tr>
+<tr data-id="Ion Optimization PH" data-search="이온포 최적화 불사조 불사조 이온포가 이제 장갑에 상관없이 10의 피해를 입힙니다. 희귀"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>이온포 최적화</strong></td><td class="description">이온포가 이제 장갑에 상관없이 10의 피해를 입힙니다.</td></tr>
+<tr data-id="Overload PH" data-search="과부하 불사조 불사조 불사조가 과부하를 사용하여 7초동안 주변의 모든 적을 공격하고 공격 속도가 2배로 증가합니다. 재사용 대기시간 60초 서사"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>과부하</strong></td><td class="description">불사조가 과부하를 사용하여 7초동안 주변의 모든 적을 공격하고 공격 속도가 2배로 증가합니다. 재사용 대기시간 60초</td></tr>
+<tr data-id="Universal Weapon PH" data-search="만능 무기 불사조 불사조 이온포가 지상도 공격할 수 있습니다. 전설"><td class="unit-name">불사조</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>만능 무기</strong></td><td class="description">이온포가 지상도 공격할 수 있습니다.</td></tr>
+</tbody></table></section>
+<section id="s8"><div class="section-head"><h3>공허 포격기</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Prismatic Range VR" data-search="분광 사거리 공허 포격기 공허 포격기 공허 포격기가 공격을 계속하면 분광 광선의 사거리가 단계당 1.5 증가합니다. 일반"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>분광 사거리</strong></td><td class="description">공허 포격기가 공격을 계속하면 분광 광선의 사거리가 단계당 1.5 증가합니다.</td></tr>
+<tr data-id="Former Glory VR" data-search="왕년의 영광 공허 포격기 공허 포격기 분광 정렬이 기본 공격력도 증가시킵니다. 일반"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>왕년의 영광</strong></td><td class="description">분광 정렬이 기본 공격력도 증가시킵니다.</td></tr>
+<tr data-id="Destroy VR" data-search="파괴한다! 공허 포격기 공허 포격기 분광 핵을 혈석 수정으로 대체하여 여러 명의 적을 공격할 수 있습니다. 일반"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>파괴한다!</strong></td><td class="description">분광 핵을 혈석 수정으로 대체하여 여러 명의 적을 공격할 수 있습니다.</td></tr>
+<tr data-id="Rapid Channeling" data-search="급속 집중 공허 포격기 공허 포격기 공허 포격기의 집중 보너스가 최대치에 도달하는 시간이 절반으로 감소합니다. 고급"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>급속 집중</strong></td><td class="description">공허 포격기의 집중 보너스가 최대치에 도달하는 시간이 절반으로 감소합니다.</td></tr>
+<tr data-id="Limit Break VR" data-search="리미트 해제 공허 포격기 공허 포격기 공허 포격기의 최대 충전 단계가 1 증가합니다. 희귀"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>리미트 해제</strong></td><td class="description">공허 포격기의 최대 충전 단계가 1 증가합니다.</td></tr>
+<tr data-id="The Endless Armada" data-search="끝없는 함대 공허 포격기 공허 포격기 공허 포격기의 자원 비용이 25% 감소하고 필요한 보급품이 1 감소합니다. 서사"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>끝없는 함대</strong></td><td class="description">공허 포격기의 자원 비용이 25% 감소하고 필요한 보급품이 1 감소합니다.</td></tr>
+<tr data-id="Rampage VR" data-search="폭주 공허 포격기 공허 포격기 공허 포격기가 항시 최대 충전 상태가 됩니다. 급속 집중 보유시 공격력이 2 증가합니다. 전설"><td class="unit-name">공허 포격기</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>폭주</strong></td><td class="description">공허 포격기가 항시 최대 충전 상태가 됩니다. 급속 집중 보유시 공격력이 2 증가합니다.</td></tr>
+</tbody></table></section>
+<section id="s9"><div class="section-head"><h3>우주모함</h3><span class="counts">일반 3 · 고급 1 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Repair Drones CA" data-search="수리 비행정 우주모함 우주모함 두 기의 수리 비행정이 우주모함 주위의 아군 기계 유닛 및 구조물을 자동으로 수리합니다. 일반"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>수리 비행정</strong></td><td class="description">두 기의 수리 비행정이 우주모함 주위의 아군 기계 유닛 및 구조물을 자동으로 수리합니다.</td></tr>
+<tr data-id="Graviton Catapult" data-search="중력자 발사기 우주모함 우주모함 우주모함이 요격기를 훨씬 빠르게 생산하고 출격시킵니다. 일반"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>중력자 발사기</strong></td><td class="description">우주모함이 요격기를 훨씬 빠르게 생산하고 출격시킵니다.</td></tr>
+<tr data-id="Phase Evasion CA" data-search="위상 회피 우주모함 우주모함 요격기와 금제기가 주문 및 광역 피해를 50% 덜 입습니다. 일반"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>위상 회피</strong></td><td class="description">요격기와 금제기가 주문 및 광역 피해를 50% 덜 입습니다.</td></tr>
+<tr data-id="Solar Beam CA" data-search="태양 광선 우주모함 우주모함 우주모함이 태양 광선을 사용해 적에게 피해를 입힐 수 있습니다. 고급"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>태양 광선</strong></td><td class="description">우주모함이 태양 광선을 사용해 적에게 피해를 입힐 수 있습니다.</td></tr>
+<tr data-id="Main Cannon CA" data-search="주포 개방 우주모함 우주모함 우주모함이 주포를 발사해 300의 피해를 입힙니다. 희귀"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>주포 개방</strong></td><td class="description">우주모함이 주포를 발사해 300의 피해를 입힙니다.</td></tr>
+<tr data-id="En Taro Tassadar CA" data-search="엔 타로 태사다르 우주모함 우주모함 태사다르의 유지를 이어 치명적인 피해를 입은 우주모함은 적에게 돌진하여 최후의 공격을 가합니다. 서사"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>엔 타로 태사다르</strong></td><td class="description">태사다르의 유지를 이어 치명적인 피해를 입은 우주모함은 적에게 돌진하여 최후의 공격을 가합니다.</td></tr>
+<tr data-id="Bombers Ready CA" data-search="금제기 준비 완료 우주모함 우주모함 우주모함이 금제기를 생산하여 화력을 증가시킵니다. 전설"><td class="unit-name">우주모함</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>금제기 준비 완료</strong></td><td class="description">우주모함이 금제기를 생산하여 화력을 증가시킵니다.</td></tr>
+</tbody></table></section>
+<section id="s10"><div class="section-head"><h3>관측선</h3><span class="counts">일반 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Gravitic Boosters" data-search="중력 가속기 관측선 관측선 관측선의 이동속도가 100% 증가하며 시야 반경이 3 증가합니다. 일반"><td class="unit-name">관측선</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>중력 가속기</strong></td><td class="description">관측선의 이동속도가 100% 증가하며 시야 반경이 3 증가합니다.</td></tr>
+<tr data-id="Panopticon" data-search="판옵티콘 관측선 관측선 관측선이 초은폐상태가 됩니다. 전설"><td class="unit-name">관측선</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>판옵티콘</strong></td><td class="description">관측선이 초은폐상태가 됩니다.</td></tr>
+</tbody></table></section>
+<section id="s11"><div class="section-head"><h3>해금 유닛</h3><span class="counts">희귀 4 · 서사 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Psionic Movement" data-search="사이오닉 이동 사도 해금 유닛 그림자의 속도가 5배 증가합니다. 희귀"><td class="unit-name">사도</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>사이오닉 이동</strong></td><td class="description">그림자의 속도가 5배 증가합니다.</td></tr>
+<tr data-id="Solarite Warheads" data-search="태양석 탄두 파괴자 해금 유닛 파괴자가 보유 가능한 갑충탄의 최대 개수가 2배 증가하고 갑충탄 생산 시간이 절반으로 감소합니다. 갑충탄의 방사 피해 반경이 25% 증가합니다. 희귀"><td class="unit-name">파괴자</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>태양석 탄두</strong></td><td class="description">파괴자가 보유 가능한 갑충탄의 최대 개수가 2배 증가하고 갑충탄 생산 시간이 절반으로 감소합니다. 갑충탄의 방사 피해 반경이 25% 증가합니다.</td></tr>
+<tr data-id="Quantum Missiles" data-search="양자 미사일 정찰기 해금 유닛 정찰기의 공중 공격 사거리가 3 증가하고 공격력이 증가하며 범위 피해를 입힙니다. 희귀"><td class="unit-name">정찰기</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>양자 미사일</strong></td><td class="description">정찰기의 공중 공격 사거리가 3 증가하고 공격력이 증가하며 범위 피해를 입힙니다.</td></tr>
+<tr data-id="Planetary Climate Control" data-search="행성 기후 조절 모선 해금 유닛 탈다림 모선이 블랙홀을 맵 전역에 사용할 수 있습니다. 희귀"><td class="unit-name">모선</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>행성 기후 조절</strong></td><td class="description">탈다림 모선이 블랙홀을 맵 전역에 사용할 수 있습니다.</td></tr>
+<tr data-id="Advanced Stasis" data-search="진보된 정지장 중재자 해금 유닛 정지장의 에너지 비용이 2배 증가하지만 정지장에 갇힌 적 유닛이 더이상 무적이 아닙니다. 서사"><td class="unit-name">중재자</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>진보된 정지장</strong></td><td class="description">정지장의 에너지 비용이 2배 증가하지만 정지장에 갇힌 적 유닛이 더이상 무적이 아닙니다.</td></tr>
+</tbody></table></section>
+<section id="s12"><div class="section-head"><h3>방어 시설</h3><span class="counts">일반 2 · 고급 2 · 희귀 1 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Fortification Barrier" data-search="요새화 방벽 방어 시설 방어 시설 보호막 충전소가 구조물에 10초 동안 최대 100의 피해를 흡수하는 방벽을 부여할 수 있습니다. 일반"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>요새화 방벽</strong></td><td class="description">보호막 충전소가 구조물에 10초 동안 최대 100의 피해를 흡수하는 방벽을 부여할 수 있습니다.</td></tr>
+<tr data-id="Reserve Shielding" data-search="예비 보호막 방어 시설 방어 시설 보호막 충전소의 에너지 재생과 보호막 회복 속도가 두 배가 됩니다. 일반"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>예비 보호막</strong></td><td class="description">보호막 충전소의 에너지 재생과 보호막 회복 속도가 두 배가 됩니다.</td></tr>
+<tr data-id="Optimized Ordnance" data-search="최적화된 병기 방어 시설 방어 시설 광자포와 케이다린 초석의 공격 속도가 20%, 사거리가 1 증가합니다. 보호막 충전소의 사거리가 2 증가합니다. 고급"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>최적화된 병기</strong></td><td class="description">광자포와 케이다린 초석의 공격 속도가 20%, 사거리가 1 증가합니다. 보호막 충전소의 사거리가 2 증가합니다.</td></tr>
+<tr data-id="Psionic Crystal" data-search="사이오닉 수정 방어 시설 방어 시설 탐사정이 사이오닉 수정을 건설할 수 있습니다. 사이오닉 수정은 주기적으로 작은 사이오닉 폭풍을 발사합니다. 고급"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>사이오닉 수정</strong></td><td class="description">탐사정이 사이오닉 수정을 건설할 수 있습니다. 사이오닉 수정은 주기적으로 작은 사이오닉 폭풍을 발사합니다.</td></tr>
+<tr data-id="Tesseract Monolith" data-search="테서랙트 초석 방어 시설 방어 시설 탐사정이 테서랙트 초석을 건설할 수 있습니다. 테서랙트 초석은 여러 적 유닛에게 동시에 피해를 주고 기절시킵니다. 희귀"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>테서랙트 초석</strong></td><td class="description">탐사정이 테서랙트 초석을 건설할 수 있습니다. 테서랙트 초석은 여러 적 유닛에게 동시에 피해를 주고 기절시킵니다.</td></tr>
+<tr data-id="Photon Burst" data-search="광자 폭발 방어 시설 방어 시설 광자포의 투사체 속도가 100% 증가하고 공격이 반경 1.3 내의 적에게 범위 피해를 줍니다. 서사"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>광자 폭발</strong></td><td class="description">광자포의 투사체 속도가 100% 증가하고 공격이 반경 1.3 내의 적에게 범위 피해를 줍니다.</td></tr>
+<tr data-id="Shade Projection" data-search="그림자 투영 방어 시설 방어 시설 광자포가 120초의 재사용 대기시간으로 동력장이 없는 전장의 다른 위치에 60초 동안 자신을 투영할 수 있습니다. 전설"><td class="unit-name">방어 시설</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>그림자 투영</strong></td><td class="description">광자포가 120초의 재사용 대기시간으로 동력장이 없는 전장의 다른 위치에 60초 동안 자신을 투영할 수 있습니다.</td></tr>
+</tbody></table></section>
+<section id="s13"><div class="section-head"><h3>탐사정</h3><span class="counts">고급 1 · 희귀 2 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="LRLightProbe" data-search="탐사정 경량화 탐사정 탐사정 탐사정의 광물 비용이 10 감소하고 보급품이 0이 됩니다. 고급"><td class="unit-name">탐사정</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>탐사정 경량화</strong></td><td class="description">탐사정의 광물 비용이 10 감소하고 보급품이 0이 됩니다.</td></tr>
+<tr data-id="Nexus Fabrication Matrix" data-search="연결체 제작 매트릭스 탐사정 탐사정 연결체가 탐사정 두 기를 동시에 생산할 수 있습니다. 희귀"><td class="unit-name">탐사정</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>연결체 제작 매트릭스</strong></td><td class="description">연결체가 탐사정 두 기를 동시에 생산할 수 있습니다.</td></tr>
+<tr data-id="Probius" data-search="프로비우스 상점 전용 탐사정 각 임무 시작 시 탐사정 한 기가 영웅 탐사정 프로비우스로 교체됩니다. 프로비우스는 생명력·보호막·공격력이 900%, 자원 채취 속도가 200% 증가하며 구조물 과충전 능력을 사용합니다. 희귀"><td class="unit-name">상점 전용</td><td><div class="badges"><span class="rarity r2">희귀</span><span class="source-badge">상점 전용</span></div><strong>프로비우스</strong></td><td class="description">각 임무 시작 시 탐사정 한 기가 영웅 탐사정 프로비우스로 교체됩니다. 프로비우스는 생명력·보호막·공격력이 900%, 자원 채취 속도가 200% 증가하며 구조물 과충전 능력을 사용합니다.</td></tr>
+<tr data-id="LRLocalDelivery" data-search="산지 직송 탐사정 탐사정 탐사정과 프로비우스가 채취한 광물과 베스핀 가스를 그 자리에서 즉시 반납합니다. 탐사정 경량화/연결체 제작 매트릭스/궤도 융화소를 모두 보유할 경우 탐사정의 광물 비용이 추가로 40 감소하고 제작 시간이 절반으로 감소합니다. 전설"><td class="unit-name">탐사정</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>산지 직송</strong></td><td class="description">탐사정과 프로비우스가 채취한 광물과 베스핀 가스를 그 자리에서 즉시 반납합니다. 탐사정 경량화/연결체 제작 매트릭스/궤도 융화소를 모두 보유할 경우 탐사정의 광물 비용이 추가로 40 감소하고 제작 시간이 절반으로 감소합니다.</td></tr>
+</tbody></table></section>
+<section id="s14"><div class="section-head"><h3>아둔의 창</h3><span class="counts">일반 1 · 고급 7 · 희귀 6 · 서사 1 · 전설 1</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>유닛 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Orbital Strike" data-search="궤도 폭격 아둔의 창 아둔의 창 2열 강습 클러스터 능력입니다. 대상 지역에 한 발을 발사해 100의 피해를 주고 중장갑 대상에는 50의 추가 피해를 줍니다. 일반"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>궤도 폭격</strong></td><td class="description">2열 강습 클러스터 능력입니다. 대상 지역에 한 발을 발사해 100의 피해를 주고 중장갑 대상에는 50의 추가 피해를 줍니다.</td></tr>
+<tr data-id="Solar Efficiency" data-search="태양 효율 아둔의 창 아둔의 창 아둔의 창이 6초마다 1의 에너지를 재생합니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">최대 3회</span></div><strong>태양 효율</strong></td><td class="description">아둔의 창이 6초마다 1의 에너지를 재생합니다.</td></tr>
+<tr data-id="Shield Overcharge" data-search="보호막 과충전 아둔의 창 아둔의 창 3열 방어 격자 능력입니다. 모든 아군 유닛과 구조물에 최대 200의 피해를 흡수하는 방벽을 즉시 부여합니다. 20초 동안 지속됩니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>보호막 과충전</strong></td><td class="description">3열 방어 격자 능력입니다. 모든 아군 유닛과 구조물에 최대 200의 피해를 흡수하는 방벽을 즉시 부여합니다. 20초 동안 지속됩니다.</td></tr>
+<tr data-id="Solar Lance" data-search="태양의 창 아둔의 창 아둔의 창 2열 강습 클러스터 능력입니다. 경로상의 대상에게 200의 피해를 주는 광선 3개를 발사합니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>태양의 창</strong></td><td class="description">2열 강습 클러스터 능력입니다. 경로상의 대상에게 200의 피해를 주는 광선 3개를 발사합니다.</td></tr>
+<tr data-id="Chrono Surge" data-search="시간 쇄도 아둔의 창 아둔의 창 1열 제작 매트릭스 능력입니다. 대상 구조물의 유닛 소환 및 연구 속도를 20초 동안 1,000% 증가시킵니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>시간 쇄도</strong></td><td class="description">1열 제작 매트릭스 능력입니다. 대상 구조물의 유닛 소환 및 연구 속도를 20초 동안 1,000% 증가시킵니다.</td></tr>
+<tr data-id="Matrix Overload" data-search="매트릭스 과부하 아둔의 창 아둔의 창 아군 유닛이 수정탑의 동력장 안에 있는 동안 이동 속도가 25%, 공격 속도가 15% 증가합니다. 동력장을 벗어난 뒤에도 최대 15초 동안 효과가 유지됩니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>매트릭스 과부하</strong></td><td class="description">아군 유닛이 수정탑의 동력장 안에 있는 동안 이동 속도가 25%, 공격 속도가 15% 증가합니다. 동력장을 벗어난 뒤에도 최대 15초 동안 효과가 유지됩니다.</td></tr>
+<tr data-id="Guardian Shell" data-search="수호 보호막 아둔의 창 아둔의 창 아군 유닛이 치명적인 피해를 받으면 2초 동안 무적 상태가 됩니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>수호 보호막</strong></td><td class="description">아군 유닛이 치명적인 피해를 받으면 2초 동안 무적 상태가 됩니다.</td></tr>
+<tr data-id="Warp In Reinforcements" data-search="지원군 소환 아둔의 창 아둔의 창 수정탑 배치를 사용할 때 광전사 2명과 추적자 2기도 함께 소환합니다. 고급"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>지원군 소환</strong></td><td class="description">수정탑 배치를 사용할 때 광전사 2명과 추적자 2기도 함께 소환합니다.</td></tr>
+<tr data-id="Deploy Fenix" data-search="피닉스 배치 아둔의 창 아둔의 창 3열 방어 격자 능력입니다. 피닉스를 30초 동안 전장에 배치하며 착지 지점의 적 유닛에게 200의 피해를 줍니다. 피닉스는 자율적으로 공격하며 소용돌이, 천둥 돌진, 보호막 축전기를 사용할 수 있습니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>피닉스 배치</strong></td><td class="description">3열 방어 격자 능력입니다. 피닉스를 30초 동안 전장에 배치하며 착지 지점의 적 유닛에게 200의 피해를 줍니다. 피닉스는 자율적으로 공격하며 소용돌이, 천둥 돌진, 보호막 축전기를 사용할 수 있습니다.</td></tr>
+<tr data-id="Purifier Beam" data-search="정화 광선 아둔의 창 아둔의 창 4열 섬멸 클러스터 능력입니다. 조종 가능한 광선을 생성해 20초에 걸쳐 적 유닛과 구조물에 1,000의 피해를 주며, 중장갑 대상에는 2,000의 피해를 줍니다. 직접 조종하지 않으면 광선이 자동으로 대상을 찾습니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>정화 광선</strong></td><td class="description">4열 섬멸 클러스터 능력입니다. 조종 가능한 광선을 생성해 20초에 걸쳐 적 유닛과 구조물에 1,000의 피해를 주며, 중장갑 대상에는 2,000의 피해를 줍니다. 직접 조종하지 않으면 광선이 자동으로 대상을 찾습니다.</td></tr>
+<tr data-id="Reconstruction Beam" data-search="재구축 광선 아둔의 창 아둔의 창 아둔의 창이 자동으로 기계 유닛의 생명력을 초당 5, 구조물의 생명력을 초당 10 회복시킵니다. 최대 5개 대상에 적용됩니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>재구축 광선</strong></td><td class="description">아둔의 창이 자동으로 기계 유닛의 생명력을 초당 5, 구조물의 생명력을 초당 10 회복시킵니다. 최대 5개 대상에 적용됩니다.</td></tr>
+<tr data-id="Orbital Assimilator" data-search="궤도 융화소 아둔의 창 아둔의 창 융화소에서 베스핀 가스를 채취할 때 더 이상 탐사정이 필요하지 않습니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>궤도 융화소</strong></td><td class="description">융화소에서 베스핀 가스를 채취할 때 더 이상 탐사정이 필요하지 않습니다.</td></tr>
+<tr data-id="Nexus Overcharge" data-search="연결체 과충전 아둔의 창 아둔의 창 연결체가 대규모 귀환, 동력장 투영, 사거리 내 적을 자동 공격하는 무기를 사용할 수 있습니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>연결체 과충전</strong></td><td class="description">연결체가 대규모 귀환, 동력장 투영, 사거리 내 적을 자동 공격하는 무기를 사용할 수 있습니다.</td></tr>
+<tr data-id="Warp Harmonization" data-search="소환 조율 아둔의 창 아둔의 창 우주관문과 로봇공학 시설이 차원 관문 형태로 변환할 수 있습니다. 희귀"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>소환 조율</strong></td><td class="description">우주관문과 로봇공학 시설이 차원 관문 형태로 변환할 수 있습니다.</td></tr>
+<tr data-id="Solar Bombardment" data-search="태양 포격 아둔의 창 아둔의 창 4열 섬멸 클러스터 능력입니다. 대상 지역을 15초 동안 포격하여 400발의 무작위 포격을 퍼붓습니다. 발당 15(중장갑 유닛에는 30)의 방사 피해를 줍니다. 서사"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>태양 포격</strong></td><td class="description">4열 섬멸 클러스터 능력입니다. 대상 지역을 15초 동안 포격하여 400발의 무작위 포격을 퍼붓습니다. 발당 15(중장갑 유닛에는 30)의 방사 피해를 줍니다.</td></tr>
+<tr data-id="LRTroopSupport" data-search="무한 동력 아둔의 창 아둔의 창 아둔의 창 능력으로 소비한 에너지 1당 다른 열의 남은 재사용 대기시간이 0.5초 감소합니다. 전설"><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="rarity r4">전설</span></div><strong>무한 동력</strong></td><td class="description">아둔의 창 능력으로 소비한 에너지 1당 다른 열의 남은 재사용 대기시간이 0.5초 감소합니다.</td></tr>
+</tbody></table></section>
+<h2 class="group-title">직업별 재능</h2>
+<section id="s16"><div class="section-head"><h3>태양 핵 관리자</h3><span class="counts">일반 3 · 고급 3 · 희귀 1 · 서사 1</span></div>
+
+<p class="class-summary">아둔의 창을 모든 임무에서 사용할 수 있습니다. 3열 방어 격자 능력인 공허 포격기 포격 능력을 얻습니다. 궤도 폭격과 태양 효율 3스택을 획득합니다.</p><table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>분류</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Solarite Empowerment" data-search="태양 핵 강화 태양 핵 관리자 태양 핵 관리자 전용 패널 스킬의 공격력이 15% 증가합니다. 일반"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>태양 핵 강화</strong></td><td class="description">패널 스킬의 공격력이 15% 증가합니다.</td></tr>
+<tr data-id="Solar Core" data-search="태양 핵 조기 충전 태양 핵 관리자 태양 핵 관리자 전용 패널 스킬의 쿨타임이 10% 감소합니다. 일반"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 10회</span></div><strong>태양 핵 조기 충전</strong></td><td class="description">패널 스킬의 쿨타임이 10% 감소합니다.</td></tr>
+<tr data-id="Charged Impact" data-search="충격파 태양 핵 관리자 태양 핵 관리자 전용 패널 스킬의 범위가 15% 증가합니다. 일반"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 4회</span></div><strong>충격파</strong></td><td class="description">패널 스킬의 범위가 15% 증가합니다.</td></tr>
+<tr data-id="Integral Deconstruction" data-search="천상의 태양 태양 핵 관리자 태양 핵 관리자 전용 궤도 폭격의 쿨타임이 삭제됩니다. 고급"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>천상의 태양</strong></td><td class="description">궤도 폭격의 쿨타임이 삭제됩니다.</td></tr>
+<tr data-id="Temporal Field" data-search="블랙홀 태양 핵 관리자 태양 핵 관리자 전용 2열 강습 클러스터 능력입니다. 적 유닛을 끌어들여 기절시키는 블랙홀을 생성합니다. 8초 동안 지속되며 능력의 영향을 받은 적 유닛의 모든 방어력이 무력화됩니다. 고급"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>블랙홀</strong></td><td class="description">2열 강습 클러스터 능력입니다. 적 유닛을 끌어들여 기절시키는 블랙홀을 생성합니다. 8초 동안 지속되며 능력의 영향을 받은 적 유닛의 모든 방어력이 무력화됩니다.</td></tr>
+<tr data-id="Solarite Upgrade Cache" data-search="강습 클러스터 강화 태양 핵 관리자 태양 핵 관리자 전용 궤도 폭격이 대상 지역의 적 유닛들을 1.5초 동안 기절시킵니다. 태양의 창이 지나간 자리에 불길이 일어 20초에 걸쳐 600의 추가 피해를 입힙니다. 고급"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>강습 클러스터 강화</strong></td><td class="description">궤도 폭격이 대상 지역의 적 유닛들을 1.5초 동안 기절시킵니다. 태양의 창이 지나간 자리에 불길이 일어 20초에 걸쳐 600의 추가 피해를 입힙니다.</td></tr>
+<tr data-id="Time Stop" data-search="시간 정지 태양 핵 관리자 태양 핵 관리자 전용 4열 섬멸 클러스터 능력입니다. 지도상의 적 유닛과 구조물을 20초 동안 정지시킵니다. 희귀"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>시간 정지</strong></td><td class="description">4열 섬멸 클러스터 능력입니다. 지도상의 적 유닛과 구조물을 20초 동안 정지시킵니다.</td></tr>
+<tr data-id="Master of the Stars" data-search="별의 지배자 태양 핵 관리자 태양 핵 관리자 전용 아둔의 창 능력의 에너지 비용이 50% 감소합니다. 서사"><td class="unit-name">태양 핵 관리자</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>별의 지배자</strong></td><td class="description">아둔의 창 능력의 에너지 비용이 50% 감소합니다.</td></tr>
+</tbody></table></section>
+<section id="s17"><div class="section-head"><h3>차원 장인</h3><span class="counts">일반 3 · 고급 3 · 희귀 1 · 서사 1</span></div>
+
+<p class="class-summary">구조물의 자원 비용이 25%, 수정탑과 방어 구조물의 자원 비용이 35% 감소합니다. 사이오닉 수정과 테서랙트 초석을 획득합니다.</p><table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>분류</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Static Offense" data-search="고정 화력 차원 장인 차원 장인 전용 구조물의 체력 및 보호막이 25%, 피해량이 20% 증가합니다. 일반"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>고정 화력</strong></td><td class="description">구조물의 체력 및 보호막이 25%, 피해량이 20% 증가합니다.</td></tr>
+<tr data-id="Obelisk" data-search="방첨탑 차원 장인 차원 장인 전용 탐사정이 방첨탑을 건설할 수 있습니다. 방첨탑은 주변 적의 이동 속도와 공격 속도를 감소시킵니다. 일반"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>방첨탑</strong></td><td class="description">탐사정이 방첨탑을 건설할 수 있습니다. 방첨탑은 주변 적의 이동 속도와 공격 속도를 감소시킵니다.</td></tr>
+<tr data-id="Hardened Shields" data-search="향상된 보호막 차원 장인 차원 장인 전용 구조물의 보호막 재생량이 5 증가하고 전투 중에도 보호막이 재생됩니다. 보유 시 재구축 광선이 건물에도 적용됩니다. 일반"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>향상된 보호막</strong></td><td class="description">구조물의 보호막 재생량이 5 증가하고 전투 중에도 보호막이 재생됩니다. 보유 시 재구축 광선이 건물에도 적용됩니다.</td></tr>
+<tr data-id="Defensive Oracle" data-search="방어의 신탁 차원 장인 차원 장인 전용 아군 구조물의 사거리가 1 또는 10% 중 더 큰 값만큼 증가합니다. 최대 6회 중첩됩니다. 고급"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">최대 6회</span></div><strong>방어의 신탁</strong></td><td class="description">아군 구조물의 사거리가 1 또는 10% 중 더 큰 값만큼 증가합니다. 최대 6회 중첩됩니다.</td></tr>
+<tr data-id="Purifier Monolith" data-search="정화자 초석 차원 장인 차원 장인 전용 탐사정이 정화자 초석을 건설할 수 있습니다. 정화자 초석은 지상 유닛에 거신과 비슷한 공격을 하고, 공중 유닛에는 더 약한 속사 광선을 발사합니다. 고급"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>정화자 초석</strong></td><td class="description">탐사정이 정화자 초석을 건설할 수 있습니다. 정화자 초석은 지상 유닛에 거신과 비슷한 공격을 하고, 공중 유닛에는 더 약한 속사 광선을 발사합니다.</td></tr>
+<tr data-id="Khalai Ingenuity" data-search="칼라이의 재능 차원 장인 차원 장인 전용 모든 구조물이 즉시 소환됩니다. 고급"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>칼라이의 재능</strong></td><td class="description">모든 구조물이 즉시 소환됩니다.</td></tr>
+<tr data-id="Rip-Field Generator" data-search="분열장 생성기 차원 장인 차원 장인 전용 탐사정이 분열장 생성기를 건설할 수 있습니다. 분열장 생성기는 넓은 범위의 보호막이 없는 유닛에게 피해를 줍니다. 희귀"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>분열장 생성기</strong></td><td class="description">탐사정이 분열장 생성기를 건설할 수 있습니다. 분열장 생성기는 넓은 범위의 보호막이 없는 유닛에게 피해를 줍니다.</td></tr>
+<tr data-id="Particle Cannon" data-search="입자포 차원 장인 차원 장인 전용 탐사정이 입자포를 건설할 수 있습니다. 서사"><td class="unit-name">차원 장인</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>입자포</strong></td><td class="description">탐사정이 입자포를 건설할 수 있습니다.</td></tr>
+</tbody></table></section>
+<section id="hero-assembly"><div class="section-head"><h3>영웅의 집결</h3><span class="counts">일반 3 · 고급 3 · 희귀 1 · 서사 1</span></div><p class="class-summary">관문에서 아르타니스를 소환할 수 있습니다.</p><table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>직업 이름</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="LRHAStrong" data-search="강인한 영웅 영웅의 집결 영웅 유닛의 체력이 100, 체력 및 보호막 재생이 50%, 방어력 및 보호막 방어력이 1 증가합니다. 일반"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 5회</span></div><strong>강인한 영웅</strong></td><td class="description">영웅 유닛의 체력이 100, 체력 및 보호막 재생이 50%, 방어력 및 보호막 방어력이 1 증가합니다.</td></tr>
+<tr data-id="LRHAAgile" data-search="민첩한 영웅 영웅의 집결 영웅 유닛의 이동 속도가 0.5, 공격 속도가 10% 증가합니다. 일반"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 3회</span></div><strong>민첩한 영웅</strong></td><td class="description">영웅 유닛의 이동 속도가 0.5, 공격 속도가 10% 증가합니다.</td></tr>
+<tr data-id="LRHAVision" data-search="지휘관의 시야 영웅의 집결 영웅 유닛 근처의 비근접 비영웅 유닛의 사거리가 2 증가합니다. 일반"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r0">일반</span></div><strong>지휘관의 시야</strong></td><td class="description">영웅 유닛 근처의 비근접 비영웅 유닛의 사거리가 2 증가합니다.</td></tr>
+<tr data-id="LRHASuper" data-search="슈퍼 히어로 영웅의 집결 영웅 유닛의 체력과 공격력이 20% 증가합니다. 고급"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">무한 중첩</span></div><strong>슈퍼 히어로</strong></td><td class="description">영웅 유닛의 체력과 공격력이 20% 증가합니다.</td></tr>
+<tr data-id="LRHAShock" data-search="충격과 공포 영웅의 집결 영웅 유닛의 공격이 반경 1.2의 범위 공격이 됩니다. 주변에 공격 피해의 30%를 입히며, 중첩 획득 시 주변 피해가 10%p씩 증가합니다. (최대 70%) 고급"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">최대 5회</span></div><strong>충격과 공포</strong></td><td class="description">영웅 유닛의 공격이 반경 1.2의 범위 공격이 됩니다. 주변에 공격 피해의 30%를 입히며, 중첩 획득 시 주변 피해가 10%p씩 증가합니다. (최대 70%)</td></tr>
+<tr data-id="Telbrus" data-search="텔브루스 영웅의 집결 연결체에서 텔브루스를 소환할 수 있습니다. 고급"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r1">고급</span></div><strong>텔브루스</strong></td><td class="description">연결체에서 텔브루스를 소환할 수 있습니다.</td></tr>
+<tr data-id="LRHAMastery" data-search="능력 숙련 영웅의 집결 영웅 유닛의 능력 재사용 대기시간이 30% 감소합니다. 희귀"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r2">희귀</span><span class="limit">최대 2회</span></div><strong>능력 숙련</strong></td><td class="description">영웅 유닛의 능력 재사용 대기시간이 30% 감소합니다.</td></tr>
+<tr data-id="LRFenixTalent" data-search="피닉스 영웅의 집결 주 연결체에서 피닉스의 세 전투복을 배치할 수 있습니다. 서사"><td class="unit-name">영웅의 집결</td><td><div class="badges"><span class="rarity r3">서사</span></div><strong>피닉스</strong></td><td class="description">주 연결체에서 피닉스의 세 전투복을 배치할 수 있습니다.</td></tr>
+</tbody></table></section>
+<h2 class="group-title">임무 전용 재능</h2>
+<section class="mission-section" id="s18"><div class="section-head"><h3>임무 전용 재능</h3><span class="counts">서사 12</span></div>
+<table class="mission-talents"><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>지급 임무</th><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Superior Warp Gates" data-search="진보한 차원 관문 아둔의 창 임무 전용 재능 [임무 전용 재능] 차원 관문이 최대 3회 충전량을 저장할 수 있습니다. 서사"><td class="unit-name">아이어 · 아둔의 창</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>진보한 차원 관문</strong></td><td class="description">[임무 전용 재능] 차원 관문이 최대 3회 충전량을 저장할 수 있습니다.</td></tr>
+<tr data-id="Extra Power Cells" data-search="추가 동력 전지 아둔의 창 임무 전용 재능 [임무 전용 재능] 아둔의 창이 에너지 100으로 시작합니다. 서사"><td class="unit-name">아이어 · 아둔의 창</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>추가 동력 전지</strong></td><td class="description">[임무 전용 재능] 아둔의 창이 에너지 100으로 시작합니다.</td></tr>
+<tr data-id="Zeratul Has Gone Rogue(like)!" data-search="제라툴이 로그라이크에 빠졌다! 최후의 항전 임무 전용 재능 [임무 전용 재능] 통제를 벗어난 초은폐 제라툴이 어딘가에서 플레이어를 돕습니다. 하지만 명령은 무시합니다. 서사"><td class="unit-name">샤쿠라스 · 최후의 항전</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>제라툴이 로그라이크에 빠졌다!</strong></td><td class="description">[임무 전용 재능] 통제를 벗어난 초은폐 제라툴이 어딘가에서 플레이어를 돕습니다. 하지만 명령은 무시합니다.</td></tr>
+<tr data-id="Matriarch of the Nerazim" data-search="네라짐의 대모 최후의 항전 임무 전용 재능 [임무 전용 재능] 보라준이 주 연결체에서 생성됩니다. 죽으면 60초 뒤 그곳에서 부활합니다. 서사"><td class="unit-name">샤쿠라스 · 최후의 항전</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>네라짐의 대모</strong></td><td class="description">[임무 전용 재능] 보라준이 주 연결체에서 생성됩니다. 죽으면 60초 뒤 그곳에서 부활합니다.</td></tr>
+<tr data-id="Guidance of the Xel&#x27;naga" data-search="젤나가의 인도 망각의 전령 임무 전용 재능 [임무 전용 재능] 각 임무 시작 시 무기, 방어력, 보호막 업그레이드가 자동으로 1단계 증가합니다. 서사"><td class="unit-name">울나르 · 망각의 전령</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>젤나가의 인도</strong></td><td class="description">[임무 전용 재능] 각 임무 시작 시 무기, 방어력, 보호막 업그레이드가 자동으로 1단계 증가합니다.</td></tr>
+<tr data-id="Void Probes" data-search="공허 탐사정 망각의 전령 임무 전용 재능 [임무 전용 재능] 길을 잃은 탐사정들이 공허에서 떨어져 나왔습니다. 각 임무 시작 시 탐사정 7기를 얻습니다. 서사"><td class="unit-name">울나르 · 망각의 전령</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>공허 탐사정</strong></td><td class="description">[임무 전용 재능] 길을 잃은 탐사정들이 공허에서 떨어져 나왔습니다. 각 임무 시작 시 탐사정 7기를 얻습니다.</td></tr>
+<tr data-id="DIE INSECT!" data-search="에너지 변환 정화 임무 전용 재능 [임무 전용 재능] 기계 유닛이 입힌 피해의 10%만큼 보호막을 회복합니다. 서사"><td class="unit-name">엔디온 · 정화</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>에너지 변환</strong></td><td class="description">[임무 전용 재능] 기계 유닛이 입힌 피해의 10%만큼 보호막을 회복합니다.</td></tr>
+<tr data-id="Purifier Warden" data-search="깨어난 집행관 정화 임무 전용 재능 [임무 전용 재능] 로봇공학 시설에서 탈다린을 소환할 수 있습니다. 서사"><td class="unit-name">엔디온 · 정화</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>깨어난 집행관</strong></td><td class="description">[임무 전용 재능] 로봇공학 시설에서 탈다린을 소환할 수 있습니다.</td></tr>
+<tr data-id="Terrazine Harvesters" data-search="테라진 채취기 라크쉬르 임무 전용 재능 [임무 전용 재능] 탐사정이 채취하고 궤도 융화소가 생산하는 베스핀 가스가 1 증가합니다. 서사"><td class="unit-name">슬레인 · 라크쉬르</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>테라진 채취기</strong></td><td class="description">[임무 전용 재능] 탐사정이 채취하고 궤도 융화소가 생산하는 베스핀 가스가 1 증가합니다.</td></tr>
+<tr data-id="Highlord of the Tal&#x27;darim" data-search="탈다림의 군주 라크쉬르 임무 전용 재능 [임무 전용 재능] 연결체에서 알라라크를 소환할 수 있습니다. 서사"><td class="unit-name">슬레인 · 라크쉬르</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>탈다림의 군주</strong></td><td class="description">[임무 전용 재능] 연결체에서 알라라크를 소환할 수 있습니다.</td></tr>
+<tr data-id="Superweapons Galore" data-search="초병기 천지 기사단의 자격 임무 전용 재능 [임무 전용 재능] 4열 섬멸 클러스터 능력의 재사용 대기시간이 60초 감소합니다. 서사"><td class="unit-name">레반스카 · 기사단의 자격</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>초병기 천지</strong></td><td class="description">[임무 전용 재능] 4열 섬멸 클러스터 능력의 재사용 대기시간이 60초 감소합니다.</td></tr>
+<tr data-id="Vengeance For Fenix" data-search="탐사정도 기사단 기사단의 자격 임무 전용 재능 [임무 전용 재능] 탐사정이 건물을 수리할 수 있습니다. 건물 소환 사거리가 6으로 증가합니다. 서사"><td class="unit-name">레반스카 · 기사단의 자격</td><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">임무 전용</span></div><strong>탐사정도 기사단</strong></td><td class="description">[임무 전용 재능] 탐사정이 건물을 수리할 수 있습니다. 건물 소환 사거리가 6으로 증가합니다.</td></tr>
+</tbody></table></section>
+<h2 class="group-title">기타 재능</h2>
+<section id="s15"><div class="section-head"><h3>기타 재능</h3><span class="counts">일반 6 · 고급 5 · 희귀 6 · 서사 2 · 전설 1</span></div>
+<table><colgroup><col class="talent"><col></colgroup><thead><tr><th>재능 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="The Khala Protects" data-search="칼라가 보호하리라 무한 중복 공통 재능 모든 아군 유닛과 구조물의 체력 및 보호막이 7% 증가합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>칼라가 보호하리라</strong></td><td class="description">모든 아군 유닛과 구조물의 체력 및 보호막이 7% 증가합니다.</td></tr>
+<tr data-id="Vespene Caches" data-search="베스핀 비축분 무한 중복 공통 재능 즉시, 그리고 각 임무 시작 시 베스핀 가스 200을 획득합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>베스핀 비축분</strong></td><td class="description">즉시, 그리고 각 임무 시작 시 베스핀 가스 200을 획득합니다.</td></tr>
+<tr data-id="Mineral Caches" data-search="광물 비축분 무한 중복 공통 재능 즉시, 그리고 각 임무 시작 시 광물 300을 획득합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>광물 비축분</strong></td><td class="description">즉시, 그리고 각 임무 시작 시 광물 300을 획득합니다.</td></tr>
+<tr data-id="Templar Fervor" data-search="기사단의 열정 무한 중복 공통 재능 모든 아군 유닛과 구조물의 공격력이 5% 증가합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">무한 중첩</span></div><strong>기사단의 열정</strong></td><td class="description">모든 아군 유닛과 구조물의 공격력이 5% 증가합니다.</td></tr>
+<tr data-id="LRAdditionalSupport" data-search="댈람의 영광 일반 공통 재능 최대 인구수가 20 증가합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 5회</span></div><strong>댈람의 영광</strong></td><td class="description">최대 인구수가 20 증가합니다.</td></tr>
+<tr data-id="Additional Pylons" data-search="추가 수정탑 일반 공통 재능 각 임무를 기본 보급품이 30 증가한 상태로 시작합니다. 일반"><td><div class="badges"><span class="rarity r0">일반</span><span class="limit">최대 4회</span></div><strong>추가 수정탑</strong></td><td class="description">각 임무를 기본 보급품이 30 증가한 상태로 시작합니다.</td></tr>
+<tr data-id="Chrono Acceleration" data-search="시간 가속 무한 중복 공통 재능 아군 유닛의 이동 속도가 10%, 공격 속도가 5% 증가합니다. 고급"><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">무한 중첩</span></div><strong>시간 가속</strong></td><td class="description">아군 유닛의 이동 속도가 10%, 공격 속도가 5% 증가합니다.</td></tr>
+<tr data-id="LREfficientRation" data-search="효율적인 배급 상점 전용 공통 재능 10초마다 광물/베스핀 가스 10을 얻습니다. 고급"><td><div class="badges"><span class="rarity r1">고급</span><span class="source-badge">상점 전용</span><span class="limit">최대 5회</span></div><strong>효율적인 배급</strong></td><td class="description">10초마다 광물/베스핀 가스 10을 얻습니다.</td></tr>
+<tr data-id="Armor Penetration" data-search="방어력 관통 일반 공통 재능 방어력 무시 25%를 얻습니다. 고급"><td><div class="badges"><span class="rarity r1">고급</span><span class="limit">최대 3회</span></div><strong>방어력 관통</strong></td><td class="description">방어력 무시 25%를 얻습니다.</td></tr>
+<tr data-id="The Golden Armada Awaits" data-search="황금 함대가 기다린다 일반 공통 재능 임무에서 해제한 모든 유닛을 훈련할 수 있습니다. 특성 목록에는 새 특성이 추가되지 않습니다. 고급"><td><div class="badges"><span class="rarity r1">고급</span></div><strong>황금 함대가 기다린다</strong></td><td class="description">임무에서 해제한 모든 유닛을 훈련할 수 있습니다. 특성 목록에는 새 특성이 추가되지 않습니다.</td></tr>
+<tr data-id="Weapons Of The Final War" data-search="최후의 전쟁 무기 일반 공통 재능 사도, 파괴자, 정찰기, 중재자, 탈다림 모선을 해제합니다. 고급"><td><div class="badges"><span class="rarity r1">고급</span></div><strong>최후의 전쟁 무기</strong></td><td class="description">사도, 파괴자, 정찰기, 중재자, 탈다림 모선을 해제합니다.</td></tr>
+<tr data-id="Light In The Darkness" data-search="어둠 속의 빛 무한 중복 공통 재능 다음에 저주를 선택할 때 선택지 하나가 일반 특성으로 교체되고 이 특성의 중첩 하나가 제거됩니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span><span class="limit">무한 중첩</span></div><strong>어둠 속의 빛</strong></td><td class="description">다음에 저주를 선택할 때 선택지 하나가 일반 특성으로 교체되고 이 특성의 중첩 하나가 제거됩니다.</td></tr>
+<tr data-id="Real Aliens Drill Deep" data-search="진짜 외계인은 깊이 판다 일반 공통 재능 광물 지대와 베스핀 간헐천의 자원량이 두 배가 됩니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span><span class="limit">최대 2회</span></div><strong>진짜 외계인은 깊이 판다</strong></td><td class="description">광물 지대와 베스핀 간헐천의 자원량이 두 배가 됩니다.</td></tr>
+<tr data-id="Pylon Efficiency" data-search="수정탑 효율화 일반 공통 재능 수정탑이 즉시 소환되며 보급품을 50% 추가로 제공합니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>수정탑 효율화</strong></td><td class="description">수정탑이 즉시 소환되며 보급품을 50% 추가로 제공합니다.</td></tr>
+<tr data-id="LRMultiResearch" data-search="다중 연구 일반 공통 재능 제련소와 인공제어소가 최대 3개까지 연구를 동시에 진행할 수 있습니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>다중 연구</strong></td><td class="description">제련소와 인공제어소가 최대 3개까지 연구를 동시에 진행할 수 있습니다.</td></tr>
+<tr data-id="Advanced Options" data-search="고급 선택지 상점 전용 공통 재능 특성이나 저주가 제시될 때 선택지가 3개가 아닌 4개로 증가합니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span><span class="source-badge">상점 전용</span></div><strong>고급 선택지</strong></td><td class="description">특성이나 저주가 제시될 때 선택지가 3개가 아닌 4개로 증가합니다.</td></tr>
+<tr data-id="Micro-Filtering" data-search="미세 여과 장치 일반 공통 재능 융화소와 궤도 융화소의 베스핀 가스 생산 속도가 25% 증가합니다. 희귀"><td><div class="badges"><span class="rarity r2">희귀</span></div><strong>미세 여과 장치</strong></td><td class="description">융화소와 궤도 융화소의 베스핀 가스 생산 속도가 25% 증가합니다.</td></tr>
+<tr data-id="LRInterestFreeLoan" data-search="무이자 대출 상점 전용 공통 재능 게임 시작 시 광물/베스핀 가스 2000을 얻습니다. 5분 후 상환합니다. 서사"><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">상점 전용</span></div><strong>무이자 대출</strong></td><td class="description">게임 시작 시 광물/베스핀 가스 2000을 얻습니다. 5분 후 상환합니다.</td></tr>
+<tr data-id="Devil&#x27;s Minerals" data-search="악마의 광물 상점 전용 공통 재능 모든 광물 지대가 풍부한 광물 지대로 교체됩니다. 서사"><td><div class="badges"><span class="rarity r3">서사</span><span class="source-badge">상점 전용</span></div><strong>악마의 광물</strong></td><td class="description">모든 광물 지대가 풍부한 광물 지대로 교체됩니다.</td></tr>
+<tr data-id="LRLimitBreak" data-search="한계 돌파 일반 공통 재능 제련소와 인공제어소의 연구 시간과 광물·베스핀 비용이 절반으로 감소하며, 지상 및 공중 공격·방어와 보호막 업그레이드를 5단계까지 연구할 수 있습니다. 전설"><td><div class="badges"><span class="rarity r4">전설</span></div><strong>한계 돌파</strong></td><td class="description">제련소와 인공제어소의 연구 시간과 광물·베스핀 비용이 절반으로 감소하며, 지상 및 공중 공격·방어와 보호막 업그레이드를 5단계까지 연구할 수 있습니다.</td></tr>
+</tbody></table></section>
+<div id="empty" class="empty" hidden>검색 결과가 없습니다.</div><footer>표시 수치는 강화 전 기본값 기준입니다.</footer></main><script>
+const search=document.querySelector('#search');search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();let total=0;
+for(const section of document.querySelectorAll('section')){let n=0;for(const row of section.querySelectorAll('tbody tr')){row.hidden=!row.dataset.search.includes(q);if(!row.hidden)n++;}section.hidden=n===0;total+=n;}
+for(const h of document.querySelectorAll('.group-title')){let n=h.nextElementSibling,v=false;while(n&&n.tagName==='SECTION'){if(!n.hidden)v=true;n=n.nextElementSibling;}h.hidden=!v;}
+document.querySelector('#result').textContent=(q?'검색 결과 ':'전체 ')+total+'종';document.querySelector('#empty').hidden=total>0;});
+</script></body></html>

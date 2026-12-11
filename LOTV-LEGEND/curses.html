@@ -1,0 +1,627 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공허의 유산 · 저주 도감</title><style>:root {
+    color-scheme: light;
+    --ink: #172d29;
+    --muted: #637570;
+    --line: #d9e4df;
+    --paper: #fff;
+    --green: #19644f;
+    --deep: #153c32;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: #f2f5f2;
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Common header */
+header {
+    background: var(--deep);
+    color: #fff;
+    padding: 48px max(30px, calc((100vw - 1240px) / 2)) 42px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #a4d5bd;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+header p {
+    color: #d2e4dc;
+    max-width: 850px;
+    margin: 8px 0;
+}
+
+.build {
+    display: inline-block;
+    font-size: 12px;
+    color: #b4cec1;
+    margin-top: 12px;
+}
+
+/* Common page width */
+main {
+    max-width: 1300px;
+    padding: 32px 30px 70px;
+    margin: auto;
+}
+
+/* Home page */
+.intro {
+    margin-bottom: 24px;
+}
+
+.intro h2 {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin: 0 0 7px;
+}
+
+.intro p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 25px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    box-shadow: 0 8px 22px rgba(21, 60, 50, .08);
+}
+
+.card .num {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.card h2 {
+    font-size: 23px;
+    letter-spacing: -.5px;
+    margin: 7px 0 5px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.arrow {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Download page */
+.home {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.release {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.release-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.version {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.date {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.release .description {
+    margin: 12px 0 20px;
+}
+
+.download {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.download:hover {
+    background: #124c3c;
+}
+
+.latest {
+    display: inline-block;
+    font-size: 11px;
+    background: #e7f5e6;
+    color: #277127;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+/* Talent page tools */
+.tools {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    min-width: 240px;
+    max-width: 580px;
+    border: 1px solid #b5cac0;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus {
+    outline: 3px solid #9ad0b9;
+    outline-offset: 2px;
+}
+
+button {
+    background: #fff;
+    border: 1px solid #b5cac0;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+#result {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Talent navigation */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 36px;
+}
+
+nav a {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+nav span {
+    margin-left: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.group-title {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin: 36px 0 14px;
+    font-weight: 800;
+}
+
+section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    background: #fbfcfa;
+    flex-wrap: wrap;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0;
+    letter-spacing: -.5px;
+}
+
+.counts {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Talent tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.unit {
+    width: 15%;
+}
+
+.talent {
+    width: 27%;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: .3px;
+    color: #62786b;
+    background: #edf3ee;
+    padding: 12px 24px;
+    border-top: 1px solid var(--line);
+}
+
+td {
+    padding: 18px 24px;
+    vertical-align: top;
+    border-top: 1px solid #e4ebe6;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+tbody tr:hover {
+    background: #fcfdf7;
+}
+
+.unit-name {
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 23px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.rarity,
+.limit {
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 7px;
+    white-space: nowrap;
+}
+
+.r0 { color: #506159; background: #eef1ef; }
+.r1 { color: #277127; background: #e7f5e6; }
+.r2 { color: #1758a6; background: #e8f1ff; }
+.r3 { color: #8038a6; background: #f4eaff; }
+.r4 { color: #826000; background: #fff0b5; }
+
+.limit {
+    color: #717b71;
+    background: #f2f3ef;
+    font-weight: 400;
+}
+
+strong {
+    font-size: 15px;
+}
+
+.description {
+    color: #33483e;
+    white-space: pre-line;
+}
+
+footer {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin-top: 35px;
+    padding-top: 18px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.empty {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    header {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 24px 12px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 23px 20px;
+    }
+
+    .release-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+    }
+
+    th {
+        font-size: 11px;
+    }
+
+    .unit {
+        width: 19%;
+    }
+
+    .talent {
+        width: 31%;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .unit-name {
+        font-size: 12px;
+        padding-top: 16px;
+    }
+
+    strong {
+        font-size: 13px;
+    }
+
+    .section-head {
+        padding: 16px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .counts {
+        font-size: 11px;
+    }
+}
+
+/* Print / PDF */
+@media print {
+    body {
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    header {
+        background: #fff;
+        color: #172d29;
+        padding: 0 0 15px;
+    }
+
+    header p,
+    .build,
+    .eyebrow {
+        color: #526b5b;
+    }
+
+    .tools,
+    nav {
+        display: none;
+    }
+
+    main {
+        padding: 0;
+        max-width: none;
+    }
+
+    h1 {
+        font-size: 24pt;
+    }
+
+    section {
+        border-radius: 0;
+        overflow: visible;
+        break-inside: auto;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .section-head {
+        break-after: avoid;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+    }
+
+    .group-title {
+        margin-top: 20px;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Curse / challenge page */
+.challenge-table .planet { width: 9%; }
+.challenge-table .mission { width: 15%; }
+.challenge-table .challenge { width: 25%; }
+.curse-badge { font-size:11px; font-weight:700; border-radius:4px; padding:1px 7px; white-space:nowrap; color:#8a3d32; background:#f8e8e4; }
+
+/* Patch notes */
+.patch-list { display:grid; gap:18px; }
+.patch.release { margin-bottom:0; }
+.patch h3 { font-size:15px; color:var(--green); margin:22px 0 6px; }
+.patch ul { margin:6px 0 0; padding-left:22px; }
+.patch li + li { margin-top:5px; }
+@media (max-width:700px){
+  .challenge-table .planet{width:10%}.challenge-table .mission{width:20%}.challenge-table .challenge{width:30%}
+}
+
+[hidden]{display:none!important}.codex-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}.description{overflow-wrap:anywhere} .tools input{min-width:0} .home{margin-right:12px}
+
+.challenge-table .planet{width:12%}.challenge-table th:first-child,.challenge-table td:first-child{white-space:nowrap}
+</style><style id="curse-game-colors">.curse-badge.normal-curse-badge{color:#FF3333;background:#fff0f0}.curse-badge.challenge-badge{color:#FF8000;background:#fff3e5}.curse-badge.plague-badge{color:#5500AA;background:#f3ebff}.challenge-section{overflow-x:auto}.challenge-table{min-width:760px}</style><link rel="icon" type="image/x-icon" href="sc2-favicon.ico"></head><body>
+<header><div class="eyebrow">LOTV ROGUELIKE / CODEX</div><h1>공허의 유산 · 저주 도감</h1><p>임무별 도전과 역병·저주를 확인할 수 있습니다.</p><span class="build">v1.0 · 46종</span></header><main><div class="codex-links"><a href="index.html">← 메인으로</a><a href="talents.html">재능 도감</a><a href="curses.html">저주 도감</a></div>
+<div class="tools"><input id="search" type="search" aria-label="도감 검색" placeholder="분류, 이름, 등급 또는 설명 검색"><span id="result">전체 46종</span></div><nav aria-label="분류 바로가기"><a href="#s0">임무별 도전 <span>22</span></a><a href="#s1">역병 <span>7</span></a><a href="#s2">저주 <span>17</span></a></nav>
+<h2 class="group-title">도전</h2>
+<section class="challenge-section" id="s0"><div class="section-head"><h3>임무별 도전</h3><span class="counts">도전 22</span></div>
+<table class="challenge-table"><colgroup><col class="planet"><col class="mission"><col class="challenge"><col></colgroup><thead><tr><th>행성</th><th>미션 이름</th><th>도전 이름</th><th>도전 내용</th></tr></thead><tbody>
+<tr data-id="Impossible, Hybrid on Aiur" data-search="제한된 인원만 희생해라 아이어를 위하여! 임무별 도전 유닛이 20기 희생될때마다 마지막 차원로에 혼종 파멸자가 소환됩니다. 도전"><td class="unit-name">아이어</td><td class="unit-name">아이어를 위하여!</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>제한된 인원만 희생해라</strong></td><td class="description">유닛이 20기 희생될때마다 마지막 차원로에 혼종 파멸자가 소환됩니다.</td></tr>
+<tr data-id="Cannon Rush" data-search="아이어 길목마다 포토존 커지는 그림자 임무별 도전 아몬에게 타락한 차원 장인들이 지도 곳곳을 광자포로 가득 채웠습니다. 도전"><td class="unit-name">아이어</td><td class="unit-name">커지는 그림자</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>길목마다 포토존</strong></td><td class="description">아몬에게 타락한 차원 장인들이 지도 곳곳을 광자포로 가득 채웠습니다.</td></tr>
+<tr data-id="Dude, Where&#x27;s my Spear?" data-search="아이어 너를... 증오하고... 저주한다... 아둔의 창 임무별 도전 전투 유닛을 12기 소환할때마다 맹독충이 공격해옵니다. 맹독충의 수는 활성화되지 않은 동력 장치의 수에 비례하며 3분마다 증가합니다. 도전"><td class="unit-name">아이어</td><td class="unit-name">아둔의 창</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>너를... 증오하고... 저주한다...</strong></td><td class="description">전투 유닛을 12기 소환할때마다 맹독충이 공격해옵니다. 맹독충의 수는 활성화되지 않은 동력 장치의 수에 비례하며 3분마다 증가합니다.</td></tr>
+<tr data-id="Thrashers are Friends, not Food!" data-search="샤쿠라스 분쇄자를 해쳐서는 안됩니다 아몬의 손아귀 임무별 도전 아군 유닛이 공허 분쇄자 공격을 거부합니다. 분쇄자가 차원 관문을 파괴하기 전에 도관을 해방해야 합니다. 다행히 분쇄자의 공격력은 평소보다 낮습니다. 도전"><td class="unit-name">샤쿠라스</td><td class="unit-name">아몬의 손아귀</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>분쇄자를 해쳐서는 안됩니다</strong></td><td class="description">아군 유닛이 공허 분쇄자 공격을 거부합니다. 분쇄자가 차원 관문을 파괴하기 전에 도관을 해방해야 합니다. 다행히 분쇄자의 공격력은 평소보다 낮습니다.</td></tr>
+<tr data-id="Is This a Co-op Mission?" data-search="샤쿠라스 협동전 출장 서비스 최후의 항전 임무별 도전 공허 분쇄자가 주기적으로 생성되어 사원을 포격합니다. 도전"><td class="unit-name">샤쿠라스</td><td class="unit-name">최후의 항전</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>협동전 출장 서비스</strong></td><td class="description">공허 분쇄자가 주기적으로 생성되어 사원을 포격합니다.</td></tr>
+<tr data-id="Scrambler Eggs" data-search="코랄 보호막 대청소 하늘 방패 임무별 도전 emp 교란기의 범위가 훨씬, 정말 훨씬 넓어집니다. 보호막이 필요하지 않았기를 바랍니다… 도전"><td class="unit-name">코랄</td><td class="unit-name">하늘 방패</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>보호막 대청소</strong></td><td class="description">EMP 교란기의 범위가 훨씬, 정말 훨씬 넓어집니다. 보호막이 필요하지 않았기를 바랍니다…</td></tr>
+<tr data-id="Obsession" data-search="코랄 죽어도 레이너 생각 전우 임무별 도전 짐 레이너와 그의 유물 수집에 대한 니온의 집착이 그를 죽음에서 되살렸습니다! 도전"><td class="unit-name">코랄</td><td class="unit-name">전우</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>죽어도 레이너 생각</strong></td><td class="description">짐 레이너와 그의 유물 수집에 대한 니온의 집착이 그를 죽음에서 되살렸습니다!</td></tr>
+<tr data-id="Extra-Purified" data-search="셔틀버스 금단의 무기 임무별 도전 탈다림 모선이 글라시우스에 1분마다 전사들을 내려줍니다. 도전"><td class="unit-name">글라시우스</td><td class="unit-name">금단의 무기</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>셔틀버스</strong></td><td class="description">탈다림 모선이 글라시우스에 1분마다 전사들을 내려줍니다.</td></tr>
+<tr data-id="Cruel Protection" data-search="울나르 돌 주제에 선 넘네 통합의 사원 임무별 도전 아몬의 병력이 지배하는 천상석에 탐지 및 공격 능력이 생겨 주변 아군 유닛을 공격합니다. 도전"><td class="unit-name">울나르</td><td class="unit-name">통합의 사원</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>돌 주제에 선 넘네</strong></td><td class="description">아몬의 병력이 지배하는 천상석에 탐지 및 공격 능력이 생겨 주변 아군 유닛을 공격합니다.</td></tr>
+<tr data-id="Offended Kerrigan" data-search="울나르 둘이 싸웠냐 무한의 순환 임무별 도전 아르타니스가 무슨 말을 했는지는 모르지만, 케리건이 더 이상 그의 말을 듣지 않으려 합니다. 도전"><td class="unit-name">울나르</td><td class="unit-name">무한의 순환</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>둘이 싸웠냐</strong></td><td class="description">아르타니스가 무슨 말을 했는지는 모르지만, 케리건이 더 이상 그의 말을 듣지 않으려 합니다.</td></tr>
+<tr data-id="Filled With Void" data-search="울나르 공허 누출 사고 망각의 전령 임무별 도전 공허 수정도 공허 에너지를 방출하여 가까이 접근한 아군 유닛에게 피해를 줍니다. 도전"><td class="unit-name">울나르</td><td class="unit-name">망각의 전령</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>공허 누출 사고</strong></td><td class="description">공허 수정도 공허 에너지를 방출하여 가까이 접근한 아군 유닛에게 피해를 줍니다.</td></tr>
+<tr data-id="Scourge Swarm" data-search="엔디온 비행 금지 구역 과거의 봉인을 풀고 임무별 도전 대규모 갈귀 떼가 주기적으로 생성되어 아군을 공격합니다. 도전"><td class="unit-name">엔디온</td><td class="unit-name">과거의 봉인을 풀고</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>비행 금지 구역</strong></td><td class="description">대규모 갈귀 떼가 주기적으로 생성되어 아군을 공격합니다.</td></tr>
+<tr data-id="Old Grudges" data-search="엔디온 묵은 감정 폭발 정화 임무별 도전 시간이 꽤 흘렀지만 정화자들은 여전히 화가 나 있습니다. 정화자 병력은 저그뿐 아니라 플레이어에게도 적대적이며, 저그 기지를 격파한 뒤 플레이어를 공격합니다. 도전"><td class="unit-name">엔디온</td><td class="unit-name">정화</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>묵은 감정 폭발</strong></td><td class="description">시간이 꽤 흘렀지만 정화자들은 여전히 화가 나 있습니다. 정화자 병력은 저그뿐 아니라 플레이어에게도 적대적이며, 저그 기지를 격파한 뒤 플레이어를 공격합니다.</td></tr>
+<tr data-id="Hallucinatory Fumes" data-search="슬레인 사기 매물 대량 입고 의례의 계단 임무별 도전 테라진은 강력한 환각을 일으킵니다. 그런데… 잠깐, 이거 전에 본 것 같은데요? 지도에 적 환영이 아주 많이 남아 있습니다. 도전"><td class="unit-name">슬레인</td><td class="unit-name">의례의 계단</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>사기 매물 대량 입고</strong></td><td class="description">테라진은 강력한 환각을 일으킵니다. 그런데… 잠깐, 이거 전에 본 것 같은데요? 지도에 적 환영이 아주 많이 남아 있습니다.</td></tr>
+<tr data-id="Spare Power" data-search="뒤집혔다 라크쉬르 임무별 도전 아몬의 영향으로 슬레인의 위상이 뒤집힙니다. 탈다림의 지상과 공중 판정이 서로 바뀝니다. 도전"><td class="unit-name">슬레인</td><td class="unit-name">라크쉬르</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>뒤집혔다</strong></td><td class="description">아몬의 영향으로 슬레인의 위상이 뒤집힙니다. 탈다림의 지상과 공중 판정이 서로 바뀝니다.</td></tr>
+<tr data-id="Boarding Party!" data-search="레반스카 혼종 그리고 혼종 기사단의 자격 임무별 도전 더 많은 혼종 네메시스가 동력 핵을 지키고 있습니다. 도전"><td class="unit-name">레반스카</td><td class="unit-name">기사단의 자격</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>혼종 그리고 혼종</strong></td><td class="description">더 많은 혼종 네메시스가 동력 핵을 지키고 있습니다.</td></tr>
+<tr data-id="My Wife For Hire" data-search="번개 주의 기사단의 귀환 임무별 도전 아이어의 기후가 불안정해져 곳곳에 사이오닉 폭풍이 발생합니다 도전"><td class="unit-name">아이어</td><td class="unit-name">기사단의 귀환</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>번개 주의</strong></td><td class="description">아이어의 기후가 불안정해져 곳곳에 사이오닉 폭풍이 발생합니다</td></tr>
+<tr data-id="Storm of Vengeance" data-search="아이어 자동 방어 시스템 숙주 임무별 도전 공허 파편이 주변 지역에 공허 번개를 흩뿌립니다. 도전"><td class="unit-name">아이어</td><td class="unit-name">숙주</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>자동 방어 시스템</strong></td><td class="description">공허 파편이 주변 지역에 공허 번개를 흩뿌립니다.</td></tr>
+<tr data-id="The Final Battle" data-search="아이어 수호의 과정이 섭리를 거슬러 구원 임무별 도전 보여드릴 이 진리는 도전"><td class="unit-name">아이어</td><td class="unit-name">구원</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>수호의 과정이 섭리를 거슬러</strong></td><td class="description">보여드릴 이 진리는</td></tr>
+<tr data-id="Hurty is the Void" data-search="공허 오염, 과다복용 공허 속으로 임무별 도전 공허에 오염된 지역에서 받는 피해가 두 배가 됩니다. 파편을 서둘러 파괴하는 편이 좋습니다. 도전"><td class="unit-name">공허</td><td class="unit-name">공허 속으로</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>공허 오염, 과다복용</strong></td><td class="description">공허에 오염된 지역에서 받는 피해가 두 배가 됩니다. 파편을 서둘러 파괴하는 편이 좋습니다.</td></tr>
+<tr data-id="Kerrigan&#x27;s Busy" data-search="공허 여왕님 부재중 영겁의 정수 임무별 도전 케리건은 우주 마법인지 뭔지를 흡수하느라 바빠서 공격자들을 상대할 수 없습니다. 도전"><td class="unit-name">공허</td><td class="unit-name">영겁의 정수</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>여왕님 부재중</strong></td><td class="description">케리건은 우주 마법인지 뭔지를 흡수하느라 바빠서 공격자들을 상대할 수 없습니다.</td></tr>
+<tr data-id="Endless Void" data-search="최악의 돌연변이 아몬의 최후 임무별 도전 공허 곳곳에 공허 균열이 등장합니다. 도전"><td class="unit-name">공허</td><td class="unit-name">아몬의 최후</td><td><div class="badges"><span class="curse-badge challenge-badge">도전</span></div><strong>최악의 돌연변이</strong></td><td class="description">공허 곳곳에 공허 균열이 등장합니다.</td></tr>
+</tbody></table></section>
+<h2 class="group-title">일반 저주</h2>
+<section id="s1"><div class="section-head"><h3>역병</h3><span class="counts">역병 8</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>등급</th><th>저주 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Chrono Dilation" data-search="시간 팽창 무한 중복 역병 적의 공격 속도, 이동 속도와 작동 속도가 15% 증가합니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span><span class="limit">무한 중첩</span></div><strong>시간 팽창</strong></td><td class="description">적의 공격 속도, 이동 속도와 작동 속도가 15% 증가합니다.</td></tr>
+<tr data-id="Supply Disruption" data-search="보급망 교란 일반 역병 최대 인구수가 50 감소합니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span><span class="limit">최대 2회</span></div><strong>보급망 교란</strong></td><td class="description">최대 인구수가 50 감소합니다.</td></tr>
+<tr data-id="LRSoftShooting" data-search="총 살살 쏘면 안아픔? 일반 역병 원거리 유닛의 사거리가 1 감소합니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span><span class="limit">최대 2회</span></div><strong>총 살살 쏘면 안아픔?</strong></td><td class="description">원거리 유닛의 사거리가 1 감소합니다.</td></tr>
+<tr data-id="Armor Shredder" data-search="장갑 분쇄 해병 역병 적 해병, 저글링, 광전사는 공격할 때마다 중첩되는 약화 효과를 적용해 방어력을 0.5 감소시킵니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span></div><strong>장갑 분쇄</strong></td><td class="description">적 해병, 저글링, 광전사는 공격할 때마다 중첩되는 약화 효과를 적용해 방어력을 0.5 감소시킵니다.</td></tr>
+<tr data-id="Can&#x27;t Look Up" data-search="공중 표적은 업무 외 추적자 역병 아군 추적자와 그 변형 유닛이 공중 유닛을 공격할 수 없게 됩니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span></div><strong>공중 표적은 업무 외</strong></td><td class="description">아군 추적자와 그 변형 유닛이 공중 유닛을 공격할 수 없게 됩니다.</td></tr>
+<tr data-id="Deathless Propaganda" data-search="불멸의 선전 일반 역병 아군 유닛이 죽으면 주변의 모든 아군 유닛이 10초 동안 10%의 추가 피해를 받습니다. 최대 10회 중첩됩니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span></div><strong>불멸의 선전</strong></td><td class="description">아군 유닛이 죽으면 주변의 모든 아군 유닛이 10초 동안 10%의 추가 피해를 받습니다. 최대 10회 중첩됩니다.</td></tr>
+<tr data-id="Pull The Boys!" data-search="일꾼까지 총동원! 일반 역병 탐사정이 전체 부대 선택 버튼에 포함됩니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span></div><strong>일꾼까지 총동원!</strong></td><td class="description">탐사정이 전체 부대 선택 버튼에 포함됩니다.</td></tr>
+<tr data-id="LRKorhalNightmare" data-search="코랄의 악몽 일반 역병 아군 유닛이 사망하면 주변 아군 유닛의 보호막이 30 감소합니다. 역병"><td class="unit-name">역병</td><td><div class="badges"><span class="curse-badge plague-badge">역병</span></div><strong>코랄의 악몽</strong></td><td class="description">아군 유닛이 사망하면 주변 아군 유닛의 보호막이 30 감소합니다.</td></tr>
+</tbody></table></section>
+<section id="s2"><div class="section-head"><h3>저주</h3><span class="counts">저주 16</span></div>
+<table><colgroup><col class="unit"><col class="talent"><col></colgroup><thead><tr><th>등급</th><th>저주 이름</th><th>설명</th></tr></thead><tbody>
+<tr data-id="Arms Race" data-search="군비 경쟁 무한 중복 저주 적이 주는 피해가 15% 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span><span class="limit">무한 중첩</span></div><strong>군비 경쟁</strong></td><td class="description">적이 주는 피해가 15% 증가합니다.</td></tr>
+<tr data-id="Extra Plating" data-search="추가 장갑 무한 중복 저주 적 유닛의 방어력이 2 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span><span class="limit">무한 중첩</span></div><strong>추가 장갑</strong></td><td class="description">적 유닛의 방어력이 2 증가합니다.</td></tr>
+<tr data-id="Fiendish Fortitude" data-search="악마의 강인함 무한 중복 저주 적의 체력이 15% 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span><span class="limit">무한 중첩</span></div><strong>악마의 강인함</strong></td><td class="description">적의 체력이 15% 증가합니다.</td></tr>
+<tr data-id="Swarming Reinforcements" data-search="쇄도하는 증원군 무한 중복 저주 적의 공격 병력에 유닛이 25% 더 추가됩니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span><span class="limit">무한 중첩</span></div><strong>쇄도하는 증원군</strong></td><td class="description">적의 공격 병력에 유닛이 25% 더 추가됩니다.</td></tr>
+<tr data-id="Slaves to Amon" data-search="아몬의 노예 일반 저주 적 유닛을 처치하면 일정 확률로 테란 강하 주머니가 호출됩니다. 중첩이 늘어날수록 확률이 증가하고 재사용 대기시간이 감소하며 투하 유닛의 품질이 높아집니다. &#x27;쇄도하는 증원군&#x27;의 효과를 받습니다. 최대 5회 중첩됩니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span><span class="limit">최대 5회</span></div><strong>아몬의 노예</strong></td><td class="description">적 유닛을 처치하면 일정 확률로 테란 강하 주머니가 호출됩니다. 중첩이 늘어날수록 확률이 증가하고 재사용 대기시간이 감소하며 투하 유닛의 품질이 높아집니다. &#x27;쇄도하는 증원군&#x27;의 효과를 받습니다. 최대 5회 중첩됩니다.</td></tr>
+<tr data-id="We Control The Skies" data-search="하늘은 우리가 지배한다 전투순양함 저주 적 전투순양함, 무리 군주, 거대괴수, 우주모함, 폭풍함의 사거리가 2 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>하늘은 우리가 지배한다</strong></td><td class="description">적 전투순양함, 무리 군주, 거대괴수, 우주모함, 폭풍함의 사거리가 2 증가합니다.</td></tr>
+<tr data-id="Juggernaut Chitin" data-search="중장 갑피 화염방사병 저주 적 화염방사병, 바퀴, 추적자의 방어력이 4 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>중장 갑피</strong></td><td class="description">적 화염방사병, 바퀴, 추적자의 방어력이 4 증가합니다.</td></tr>
+<tr data-id="Supressing Fire" data-search="제압 사격 불곰 저주 적 불곰, 히드라리스크, 추적자의 공격 속도가 25% 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>제압 사격</strong></td><td class="description">적 불곰, 히드라리스크, 추적자의 공격 속도가 25% 증가합니다.</td></tr>
+<tr data-id="Super Massive" data-search="거다이맥스 토르 저주 적 토르, 울트라리스크, 거신의 생명력과 크기가 50% 증가합니다. 이동 속도는 30% 감소하고 공격 속도는 절반이 되지만, 공격력이 200% 증가합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>거다이맥스</strong></td><td class="description">적 토르, 울트라리스크, 거신의 생명력과 크기가 50% 증가합니다. 이동 속도는 30% 감소하고 공격 속도는 절반이 되지만, 공격력이 200% 증가합니다.</td></tr>
+<tr data-id="Blackout" data-search="암전 일반 저주 전장의 안개가 완전히 어두워져 현재 시야에 들어오지 않은 모든 요소를 숨깁니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>암전</strong></td><td class="description">전장의 안개가 완전히 어두워져 현재 시야에 들어오지 않은 모든 요소를 숨깁니다.</td></tr>
+<tr data-id="Spear of Poverty" data-search="빈곤의 창 일반 저주 아둔의 창은 정비가 3,000년이나 밀려 광물이 필요합니다. 보유 광물이 5,000을 초과하면 매초 광물 10을 잃습니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>빈곤의 창</strong></td><td class="description">아둔의 창은 정비가 3,000년이나 밀려 광물이 필요합니다. 보유 광물이 5,000을 초과하면 매초 광물 10을 잃습니다.</td></tr>
+<tr data-id="Worker Harassment" data-search="일꾼 괴롭히기 일반 저주 적 공중 유닛이 주기적으로 아군 일꾼을 습격합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>일꾼 괴롭히기</strong></td><td class="description">적 공중 유닛이 주기적으로 아군 일꾼을 습격합니다.</td></tr>
+<tr data-id="LRPlannedHierarch" data-search="계획적인 신관 일반 저주 10분 이후로 탐사정을 생산할 수 없습니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>계획적인 신관</strong></td><td class="description">10분 이후로 탐사정을 생산할 수 없습니다.</td></tr>
+<tr data-id="LRCostCutting" data-search="비용 절감 일반 저주 수정탑의 체력 및 보호막이 30이 됩니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>비용 절감</strong></td><td class="description">수정탑의 체력 및 보호막이 30이 됩니다.</td></tr>
+<tr data-id="LRFairFight" data-search="정정당당하게 일반 저주 적이 주문 및 광역 피해를 30% 덜 입습니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>정정당당하게</strong></td><td class="description">적이 주문 및 광역 피해를 30% 덜 입습니다.</td></tr>
+<tr data-id="LRPhaseSickness" data-search="위상 멀미 일반 저주 생산하거나 소환한 유닛의 공격 및 이동 속도가 15초간 30% 감소합니다. 저주"><td class="unit-name">저주</td><td><div class="badges"><span class="curse-badge normal-curse-badge">저주</span></div><strong>위상 멀미</strong></td><td class="description">생산하거나 소환한 유닛의 공격 및 이동 속도가 15초간 30% 감소합니다.</td></tr>
+</tbody></table></section>
+<div id="empty" class="empty" hidden>검색 결과가 없습니다.</div><footer>표시 수치는 강화 전 기본값 기준입니다.</footer></main><script>
+const search=document.querySelector('#search');search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();let total=0;
+for(const section of document.querySelectorAll('section')){let n=0;for(const row of section.querySelectorAll('tbody tr')){row.hidden=!row.dataset.search.includes(q);if(!row.hidden)n++;}section.hidden=n===0;total+=n;}
+for(const h of document.querySelectorAll('.group-title')){let n=h.nextElementSibling,v=false;while(n&&n.tagName==='SECTION'){if(!n.hidden)v=true;n=n.nextElementSibling;}h.hidden=!v;}
+document.querySelector('#result').textContent=(q?'검색 결과 ':'전체 ')+total+'종';document.querySelector('#empty').hidden=total>0;});
+</script></body></html>
